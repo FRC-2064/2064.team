@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import tailwindcss from '@tailwindcss/vite';
-import react from '@astrojs/react';
+import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
 import vercel from '@astrojs/vercel';
 
@@ -14,7 +14,7 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [react(), mdx()],
+  integrations: [svelte(), mdx()],
   adapter: vercel({
     webAnalytics: { enabled: false }
   })
