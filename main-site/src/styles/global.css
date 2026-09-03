@@ -1,22 +1,20 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
 @import "tailwindcss";
+@import "@frc2064/ui/ui.css";
 
 @theme {
-  --color-brand-red: #CD2030;
+  /* TRANSITIONAL — the four brand colors ui.css does not define. Every
+     usage is converted to role tokens in Tasks 6-8; this block is deleted
+     in Task 9. Do not add anything here. */
+  --color-brand-charcoal: #414143;
+  --color-brand-black: #000000;
   --color-brand-red-deep: #A4111F;
   --color-brand-grey: #808285;
-  --color-brand-charcoal: #414143;
-  --color-brand-ink: #18181a;
-  --color-brand-black: #000000;
-  --color-brand-white: #FFFFFF;
-  --color-brand-bone: #f4f4f5;
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
-  color: #000000;
-  background: #ffffff;
-  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  color: var(--color-on-surface);
+  background: var(--color-surface);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -28,7 +26,7 @@ html {
 body {
   min-width: 320px;
   margin: 0;
-  background: #ffffff;
+  background: var(--color-surface);
 }
 
 a {
@@ -40,16 +38,8 @@ a {
   color: #ffffff;
 }
 
+@layer components {
 /* ── Typography (per Team 2064 design system) ──────────────────────────── */
-
-.t-eyebrow {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.78rem;
-  line-height: 1;
-}
 
 .t-h1 {
   font-weight: 900;
@@ -300,3 +290,4 @@ a {
   transform: translateY(-3px);
   border-color: var(--color-brand-red);
 }
+} /* end @layer components */
