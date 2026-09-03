@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import M3Button from './M3Button.astro';
 
 interface Props {
   event: CollectionEntry<'events'>;
@@ -63,6 +62,10 @@ const categoryLabels: Record<string, string> = {
       <p class="t-subscript mt-1 text-black/45">{fullLabel}</p>
     </div>
     <p class="t-body flex-1 text-black/65">{summary}</p>
-    <M3Button href={signupUrl} disabled={!signupUrl} target="_blank" rel="noreferrer">Sign Up</M3Button>
+    {signupUrl ? (
+      <a class="btn btn-filled" href={signupUrl} target="_blank" rel="noreferrer">Sign Up</a>
+    ) : (
+      <span class="btn btn-filled pointer-events-none opacity-45" aria-disabled="true">Sign Up</span>
+    )}
   </div>
 </article>

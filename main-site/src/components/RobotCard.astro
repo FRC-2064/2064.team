@@ -1,6 +1,5 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import M3Button from './M3Button.astro';
 
 interface Props {
   robot: CollectionEntry<'robots'>;
@@ -46,12 +45,16 @@ const { name, season, game, summary, image, techBinderUrl, onshapeUrl } = robot.
     <p class="t-body flex-1 text-black/65">{summary}</p>
     
     <div class="flex flex-wrap gap-2">
-      <M3Button href={techBinderUrl} disabled={!techBinderUrl} target="_blank" rel="noreferrer">
-        Tech Binder
-      </M3Button>
-      <M3Button href={onshapeUrl} disabled={!onshapeUrl} variant="secondary" target="_blank" rel="noreferrer">
-        Onshape
-      </M3Button>
+      {techBinderUrl ? (
+        <a class="btn btn-filled" href={techBinderUrl} target="_blank" rel="noreferrer">Tech Binder</a>
+      ) : (
+        <span class="btn btn-filled pointer-events-none opacity-45" aria-disabled="true">Tech Binder</span>
+      )}
+      {onshapeUrl ? (
+        <a class="btn btn-outlined" href={onshapeUrl} target="_blank" rel="noreferrer">Onshape</a>
+      ) : (
+        <span class="btn btn-outlined pointer-events-none opacity-45" aria-disabled="true">Onshape</span>
+      )}
     </div>
   </div>
 </article>

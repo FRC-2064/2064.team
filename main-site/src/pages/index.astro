@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import M3Button from '../components/M3Button.astro';
 import { sponsors } from '../data/site';
 
 const pillars = [
@@ -48,8 +47,8 @@ const galleryTiles = [
           {placeholderBody} {placeholderBody}
         </p>
         <div class="mt-10 flex flex-wrap gap-3">
-          <M3Button href="/robots/">View Robots</M3Button>
-          <M3Button href="/events/" variant="ghost">Upcoming Events</M3Button>
+          <a class="btn btn-filled" href="/robots/">View Robots</a>
+          <a class="btn btn-outlined" href="/events/">Upcoming Events</a>
         </div>
 
         <div class="mt-14 inline-flex items-center gap-4 border-t border-white/10 pt-8">
@@ -169,8 +168,8 @@ const galleryTiles = [
         <h2 class="t-h2 mt-3 text-4xl text-white sm:text-5xl">Call To Action Heading.</h2>
       </div>
       <div class="flex flex-wrap gap-3">
-        <M3Button href="/sponsors/" variant="surface">Primary Action</M3Button>
-        <M3Button href="/events/" variant="ghost">Secondary Action</M3Button>
+        <a class="btn btn-tonal" href="/sponsors/">Primary Action</a>
+        <a class="btn btn-outlined" href="/events/">Secondary Action</a>
       </div>
     </div>
   </section>

@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import M3Button from '../components/M3Button.astro';
 import { HACK_CLUB_DONATION_URL, SPONSOR_CONTACT_EMAIL, sponsors } from '../data/site';
 
 const tiers = [
@@ -44,10 +43,10 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
             {placeholderBody}
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
-            <M3Button href={`mailto:${SPONSOR_CONTACT_EMAIL}`}>Become a Sponsor</M3Button>
-            <M3Button href={HACK_CLUB_DONATION_URL} variant="ghost" target="_blank" rel="noreferrer">
+            <a class="btn btn-filled" href={`mailto:${SPONSOR_CONTACT_EMAIL}`}>Become a Sponsor</a>
+            <a class="btn btn-outlined" href={HACK_CLUB_DONATION_URL} target="_blank" rel="noreferrer">
               Donate via Hack Club
-            </M3Button>
+            </a>
           </div>
         </div>
 
