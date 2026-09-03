@@ -64,14 +64,14 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
   </section>
 
   {/* ── Current sponsors ─────────────────────────────────────────── */}
-  <section class="bg-white py-16">
+  <section class="bg-surface py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex items-end justify-between">
         <div>
           <p class="t-eyebrow text-brand-red">Current Sponsors</p>
-          <h2 class="t-h2 mt-2 text-3xl text-brand-black sm:text-4xl">Organizations behind the build season</h2>
+          <h2 class="t-h2 mt-2 text-3xl text-on-surface sm:text-4xl">Organizations behind the build season</h2>
         </div>
-        <span class="t-h3 hidden text-brand-charcoal/30 sm:block">{String(sponsors.length).padStart(2, '0')}</span>
+        <span class="t-h3 hidden text-on-surface-variant/40 sm:block">{String(sponsors.length).padStart(2, '0')}</span>
       </div>
 
       <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
@@ -87,12 +87,12 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
   </section>
 
   {/* ── Tiers ───────────────────────────────────────────────────── */}
-  <section class="bg-brand-bone py-16">
+  <section class="bg-surface-container py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
         <p class="t-eyebrow text-brand-red">Section Eyebrow</p>
-        <h2 class="t-h2 mt-2 text-3xl text-brand-black sm:text-4xl">Section Heading</h2>
-        <p class="t-subtitle mt-4 text-black/65">{placeholderBody}</p>
+        <h2 class="t-h2 mt-2 text-3xl text-on-surface sm:text-4xl">Section Heading</h2>
+        <p class="t-subtitle mt-4 text-on-surface-variant">{placeholderBody}</p>
       </div>
 
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -103,19 +103,19 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
               'relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6 transition',
               featured
                 ? 'border-transparent bg-brand-ink text-white'
-                : 'border-black/10 bg-white hover:border-brand-red'
+                : 'border-outline-variant bg-surface-container-lowest hover:border-brand-red'
             ]}>
               {featured && <div class="flair-iso flair-iso--dim absolute inset-0 opacity-50"></div>}
               <div class="relative">
                 <p class="t-eyebrow text-brand-red">
                   Tier {String(index + 1).padStart(2, '0')}
                 </p>
-                <h3 class:list={['t-h2 mt-3 text-2xl', featured ? 'text-white' : 'text-brand-black']}>
+                <h3 class:list={['t-h2 mt-3 text-2xl', featured ? 'text-white' : 'text-on-surface']}>
                   {tier.level}
                 </h3>
-                <p class:list={['t-h3 mt-1 text-base', featured ? 'text-brand-red' : 'text-brand-charcoal']}>{tier.range}</p>
+                <p class:list={['t-h3 mt-1 text-base', featured ? 'text-brand-red' : 'text-on-surface-variant']}>{tier.range}</p>
               </div>
-              <ul class:list={['relative flex flex-col gap-2.5 text-sm', featured ? 'text-white/75' : 'text-black/65']}>
+              <ul class:list={['relative flex flex-col gap-2.5 text-sm', featured ? 'text-white/75' : 'text-on-surface-variant']}>
                 {tier.perks.map((perk) => (
                   <li class="flex items-start gap-2">
                     <span class="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"></span>

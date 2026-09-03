@@ -72,12 +72,12 @@ const galleryTiles = [
   </section>
 
   {/* ── SPONSOR MARQUEE ───────────────────────────────────────────── */}
-  <section class="border-y border-black/5 bg-white py-8">
+  <section class="border-y border-outline-variant bg-surface py-8">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-6">
         <div class="shrink-0">
           <p class="t-eyebrow text-brand-red">Sponsored By</p>
-          <p class="t-subscript mt-1 text-black/40">Teams that power our season</p>
+          <p class="t-subscript mt-1 text-on-surface-variant/60">Teams that power our season</p>
         </div>
         <div class="sponsor-marquee-window relative flex-1 overflow-hidden">
           <div class="marquee gap-6">
@@ -101,28 +101,28 @@ const galleryTiles = [
   </section>
 
   {/* ── PILLARS ───────────────────────────────────────────────────── */}
-  <section class="bg-white py-20">
+  <section class="bg-surface py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
         <p class="t-eyebrow inline-flex items-center gap-3 text-brand-red">
           <span class="brand-rule"></span>
           Section Eyebrow
         </p>
-        <h2 class="t-h2 mt-4 text-4xl text-brand-black sm:text-5xl">Section Heading</h2>
-        <p class="t-subtitle mt-4 text-lg text-black/60">
+        <h2 class="t-h2 mt-4 text-4xl text-on-surface sm:text-5xl">Section Heading</h2>
+        <p class="t-subtitle mt-4 text-lg text-on-surface-variant">
           {placeholderBody}
         </p>
       </div>
 
       <div class="mt-12 grid gap-5 lg:grid-cols-3">
         {pillars.map((pillar, index) => (
-          <article class="group relative overflow-hidden rounded-2xl border border-black/10 bg-brand-bone p-8 transition hover:border-brand-red hover:bg-white">
-            <span class="absolute right-6 top-6 t-h2 text-3xl text-black/10 transition group-hover:text-brand-red/25">
+          <article class="group relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container p-8 transition hover:border-brand-red hover:bg-surface-container-high">
+            <span class="absolute right-6 top-6 t-h2 text-3xl text-on-surface-variant/20 transition group-hover:text-brand-red/25">
               {String(index + 1).padStart(2, '0')}
             </span>
             <p class="t-eyebrow text-brand-red">{pillar.eyebrow}</p>
-            <h3 class="t-h3 mt-3 text-2xl text-brand-black">{pillar.title}</h3>
-            <p class="t-body mt-3 text-black/65">{placeholderBody}</p>
+            <h3 class="t-h3 mt-3 text-2xl text-on-surface">{pillar.title}</h3>
+            <p class="t-body mt-3 text-on-surface-variant">{placeholderBody}</p>
             <span class="brand-rule mt-6 block"></span>
           </article>
         ))}
@@ -131,7 +131,7 @@ const galleryTiles = [
   </section>
 
   {/* ── GALLERY ───────────────────────────────────────────────────── */}
-  <section class="relative overflow-hidden bg-brand-bone py-20">
+  <section class="relative overflow-hidden bg-surface-container py-20">
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <div>
@@ -139,20 +139,20 @@ const galleryTiles = [
             <span class="brand-rule"></span>
             Section Eyebrow
           </p>
-          <h2 class="t-h2 mt-4 text-4xl text-brand-black sm:text-5xl">Section Heading</h2>
+          <h2 class="t-h2 mt-4 text-4xl text-on-surface sm:text-5xl">Section Heading</h2>
         </div>
-        <p class="t-subtitle max-w-md text-black/55">
+        <p class="t-subtitle max-w-md text-on-surface-variant">
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
         </p>
       </div>
 
       <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
         {galleryTiles.map((photo, index) => (
-          <div class={`group relative overflow-hidden rounded-2xl border border-black/10 bg-brand-charcoal ${photo.span}`}>
+          <div class={`group relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-highest ${photo.span}`}>
             <div class="flair-iso flair-iso--dim absolute inset-0 opacity-70"></div>
             <div class="relative flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
               <span class="t-eyebrow text-brand-red">Photo {String(index + 1).padStart(2, '0')}</span>
-              <span class="t-subscript text-white/50">{photo.label}</span>
+              <span class="t-subscript text-on-surface-variant">{photo.label}</span>
             </div>
           </div>
         ))}
