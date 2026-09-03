@@ -501,7 +501,10 @@ bun run --cwd main-site dev
 
 Manual checklist:
 - Clear `localStorage` for the origin, reload: the modal appears with the M3 open animation.
-- Tab through it: focus stays inside the dialog.
+- Tab through it. NOTE: `M3Modal` implements no focus trap, so focus WILL
+  escape to the page behind. That is the library's current behaviour and matches
+  the dialog this replaces; it is recorded as a deferred finding, not a bug in
+  this task.
 - Escape dismisses it, and so does Accept.
 - Reload: it does not reappear.
 - It reads correctly in both light and dark.

@@ -210,7 +210,16 @@ first tap.
 
 `src/components/SiteNotice.svelte` similarly wraps `M3Modal` around the
 existing `localStorage` acceptance logic, replacing the hand-rolled dialog and
-its inline script and gaining a real focus trap.
+its inline script.
+
+**Correction to an earlier claim in this document:** an earlier draft said this
+change gains a real focus trap. It does not. `M3Modal` sets `role="dialog"` but
+implements no focus management — no focus-on-open, no Tab cycling, no focus
+restore, no `inert` on the background. The hand-rolled dialog it replaces had
+none either, so this is not a regression, but neither is it the improvement
+claimed. What the swap actually buys is M3 styling, the shared motion curves,
+and Escape/scrim dismissal. Proper focus management belongs upstream in
+`M3Modal`, where every consumer would get it; see the deferred findings.
 
 ### Files
 
