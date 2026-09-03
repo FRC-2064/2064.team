@@ -44,6 +44,7 @@ dead integration rather than introducing a second live framework.
 | Existing wrappers | Delete `M3Button.astro` / `M3Card.astro`; use library classes directly |
 | Mobile nav | Hamburger opening the library's `M3Drawer` (no `BottomNav`) |
 | Toolchain | bun (1.4.0), matching `bun.lock` and the Vercel build |
+| Library source | `@frc2064/ui` v0.1.3 release tarball (not a `github:` spec) |
 | Sequencing | Foundation first, then page-by-page |
 
 `BottomNav` was rejected: the library's `SiteHeader` hides its nav below `md`
@@ -72,15 +73,24 @@ of this project. They are why dark mode cannot simply be switched on.
 Three were found by probing the install, and each fails in a way that is hard
 to diagnose from the error alone.
 
-1. **`dist/` is not committed.** It is gitignored, and `git ls-tree v0.1.2`
-   returns zero `dist/` files. The package only becomes usable because the
-   package manager runs its `prepare` script (`svelte-kit sync &&
-   svelte-package`) at install time. bun gates lifecycle scripts behind
-   `trustedDependencies`; without that entry the install "succeeds" and
-   produces an empty package, and the build then fails somewhere unrelated.
-   **Mitigation:** `"trustedDependencies": ["@frc2064/ui"]` in
-   `main-site/package.json`, plus an explicit post-install assertion that
-   `node_modules/@frc2064/ui/dist/styles/ui.css` exists.
+1. **`dist/` is not committed, and bun cannot build it.** It is gitignored,
+   and `git ls-tree v0.1.2` returns zero `dist/` files, so a `github:` install
+   must run the `prepare` script (`svelte-kit sync && svelte-package`). npm
+   installs the dependency's own devDependencies before doing so and succeeds;
+   **bun does not**, so `svelte-kit` is absent and the install dies with
+   `exit 127`. `trustedDependencies` does not help — it makes bun willing to
+   run the script, not able to. This blocked the first attempt at Task 1 and is
+   a known bun issue (oven-sh/bun#10297, #16548).
+
+   **Resolution:** `@frc2064/ui` v0.1.3 was cut with a prebuilt tarball
+   attached to its GitHub release, and `main-site` depends on that URL. A
+   tarball needs no build step, so every package manager can consume it, and
+   `dist/` stays uncommitted as `CONTRIBUTING.md` requires. Verified: bun
+   installs it from the published URL in 260ms with `ui.css` at 1,347 lines.
+
+   A related trap worth keeping: a second `bun install` over a dirty tree
+   exited 0 with no error and no package installed. Only the explicit
+   post-install assertion caught it, which is why that step stays in the plan.
 2. **npm 12 refuses git dependencies by default** (`EALLOWGIT`), and
    `--allow-git=true` is rejected as invalid — only `all`, `none` or `root` are
    accepted. This does not affect the bun path but will bite anyone who reaches

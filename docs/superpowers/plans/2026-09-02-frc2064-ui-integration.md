@@ -15,7 +15,7 @@
 ## Global Constraints
 
 - **Package manager is bun.** Never run `npm install` in this repo — npm 12 refuses git dependencies (`EALLOWGIT`) and would write a second lockfile alongside `bun.lock`.
-- **Pin the library at `github:FRC-2064/ui#v0.1.2`.** Do not track a branch.
+- **Install the library from its release tarball:** `https://github.com/FRC-2064/ui/releases/download/v0.1.3/frc2064-ui-0.1.3.tgz`. Do NOT use a `github:` spec — bun runs a git dependency's `prepare` script without installing that dependency's devDependencies first, so `svelte-kit` is missing and the install dies with exit 127. The tarball needs no build step.
 - **`main-site` has no test framework and this plan does not add one.** Verification per task is `astro check` + `astro build` + an explicit manual checklist. Report it as such; never describe it as test coverage.
 - **The user tests manually between tasks.** Stop after each task's commit and hand off.
 - **Never claim a task passes without pasting the actual command output.**
@@ -73,18 +73,12 @@ Add to `dependencies`:
 
 ```json
 "@astrojs/svelte": "^7.0.0",
-"@frc2064/ui": "github:FRC-2064/ui#v0.1.2",
+"@frc2064/ui": "https://github.com/FRC-2064/ui/releases/download/v0.1.3/frc2064-ui-0.1.3.tgz",
 "lucide-svelte": "^0.475.0",
 "svelte": "^5.20.0"
 ```
 
-Add a new top-level key, as a sibling of `dependencies`:
-
-```json
-"trustedDependencies": ["@frc2064/ui"]
-```
-
-**This key is load-bearing.** `dist/` is gitignored in the library and is not committed at tag `v0.1.2` — the package only becomes usable because bun runs its `prepare` script (`svelte-kit sync && svelte-package`) at install time. Without this entry bun skips that script, installs an empty package, and the build fails somewhere that gives no hint why.
+Do **not** add `trustedDependencies`, and do **not** use a `github:` spec. The library's `dist/` is gitignored and committed at no tag, so a `github:` install has to build the package via its `prepare` script — and bun runs that script without first installing the library's own devDependencies, so `svelte-kit` is not on PATH and the install fails with exit 127. This was hit for real and is why v0.1.3 ships a prebuilt tarball; a tarball needs no build step, so no lifecycle script and no trust entry are involved.
 
 - [ ] **Step 2: Install**
 
@@ -102,8 +96,8 @@ ls -l node_modules/@frc2064/ui/dist/styles/ui.css \
       node_modules/@frc2064/ui/dist/components/SiteHeader.svelte
 ```
 
-Expected: all three exist, and `ui.css` is ~1,347 lines (`wc -l` it).
-If any are missing: `trustedDependencies` did not take effect. Do not continue — re-check Step 1 and reinstall.
+Expected: all three exist, and `ui.css` is exactly 1,347 lines (`wc -l` it).
+If any are missing, the tarball did not unpack as expected. Do not continue and do not work around it — report BLOCKED.
 
 - [ ] **Step 4: Create `main-site/svelte.config.js`**
 
@@ -914,9 +908,11 @@ git commit -m "Drop transitional brand aliases and dead CSS"
 
 ## Deployment note
 
-Vercel's build hits the same `prepare` requirement as the local install. `trustedDependencies` is committed in `main-site/package.json`, so it should hold — but the first deploy is where a failure would surface, and the symptom would be an unresolved `@frc2064/ui` import rather than anything mentioning `prepare`. Before pushing, confirm locally:
+The tarball dependency removes this risk rather than mitigating it: there is no install-time build, so Vercel cannot hit the `prepare` failure that blocked the first attempt at Task 1. The tarball is a release asset on a fixed tag, so the resolved bytes are stable.
+
+Still worth confirming once before the first deploy:
 
 ```bash
 rm -rf node_modules && bun install
-ls node_modules/@frc2064/ui/dist/styles/ui.css
+wc -l node_modules/@frc2064/ui/dist/styles/ui.css   # expect 1347
 ```
