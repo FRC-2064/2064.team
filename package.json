@@ -17,5 +17,8 @@
     "@astrojs/check": "^0.9.9",
     "concurrently": "^9.2.1",
     "typescript": "^6.0.3"
+  },
+  "patchedDependencies": {
+    "lucide-svelte@0.475.0": "patches/lucide-svelte@0.475.0.patch"
   }
 }

@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import { SITE_TITLE } from '../data/site';
+import AppHeader from '../components/AppHeader.svelte';
+import { SITE_TITLE, getDocsUrl } from '../data/site';
 
 interface Props {
   title?: string;
@@ -13,6 +13,8 @@ const {
   title = SITE_TITLE,
   description = 'Official website for FRC Team 2064, The Panther Project'
 } = Astro.props;
+
+const docsUrl = getDocsUrl(import.meta.env.DEV);
 ---
 
 <!doctype html>
@@ -36,7 +38,7 @@ const {
     </script>
   </head>
   <body class="min-h-screen text-on-surface antialiased">
-    <SiteHeader />
+    <AppHeader pathname={Astro.url.pathname} docsUrl={docsUrl} client:load />
     <div
       id="site-notice"
       class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 px-4"
