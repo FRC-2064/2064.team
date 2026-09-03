@@ -208,6 +208,16 @@ Note `ui.css` already defines `--color-brand-red`, `--color-brand-ink` and `--co
 
 Change the `body` rule's `background: #ffffff` to `background: var(--color-surface)`.
 
+In `main-site/src/layouts/BaseLayout.astro`, also change the body element's class from
+`class="min-h-screen text-brand-black antialiased"` to:
+
+```astro
+<body class="min-h-screen text-on-surface antialiased">
+```
+
+Without this the site-wide default text color stays pure black and every page is
+black-on-dark in dark mode. (Pre-flight ruling 1: no other task covered this line.)
+
 Delete the entire `.t-eyebrow` rule. It collides with the library's, and because our copy is unlayered it would silently win the cascade — unlayered CSS beats `@layer components` regardless of specificity, and every library class lives inside `@layer components`.
 
 Keep `.t-h1`, `.t-h2`, `.t-h3`, `.t-subtitle`, `.t-body`, `.t-subscript`: `ui.css` offers only `.t-display`, `.t-eyebrow` and the `.type-*` scale, so these have no equivalent.
@@ -826,19 +836,22 @@ git commit -m "Convert robots, events and footer to M3 role tokens"
 - Modify: `main-site/src/styles/global.css`
 - Modify: the 7 files carrying dead `flair-iso` markup
 
-- [ ] **Step 1: Confirm the transitional tokens are unused**
+- [ ] **Step 1: Delete the dead CSS first**
 
-```bash
-grep -rnE "brand-charcoal|brand-black|brand-red-deep|brand-grey" main-site/src || echo "clean"
+**This must precede the gate grep in Step 3.** These rules in `global.css` have zero call sites in any `.astro` file (`.wordmark` matches only the `/brand/wordmark.png` *filename*, never a `class` attribute):
+
+```
+.m3-title
+.logo-slot, .logo-slot--inverse
+.wordmark, .wordmark__top, .wordmark__bottom, .wordmark--inverted, .wordmark--mono
+.flair-video, .flair-video--dim, .flair-video--light
 ```
 
-Expected: `clean`. If anything remains, convert it using the role-token mapping before continuing — do not delete the aliases while they are still referenced.
+Delete all eleven rules — roughly 70 lines. `.flair-video` in particular is `position: fixed` full-viewport and is **not** a substitute for `.flair-iso`.
 
-- [ ] **Step 2: Delete the transitional `@theme` block**
+Ordering matters because `.wordmark__bottom` and `.wordmark--mono` reference `var(--color-brand-black)` at `global.css:121-142`. Left in place, they make Step 3's gate grep report a false failure (pre-flight ruling 2).
 
-Remove the entire `@theme { … }` block added in Task 2, Step 2. `ui.css` supplies every token the site still uses.
-
-- [ ] **Step 3: Remove the dead `.flair-iso` markup**
+- [ ] **Step 2: Remove the dead `.flair-iso` markup**
 
 `.flair-iso` and `.flair-iso--dim` are referenced in 7 files but **defined nowhere** — they are the leftovers of a half-finished rename and currently render as invisible empty overlays. Delete these no-op elements:
 
@@ -856,28 +869,25 @@ Each is a single `<div class="flair-iso flair-iso--dim … "></div>` with no chi
 
 If you would rather restore the isogrid effect than delete it, stop and ask — that is a design decision, not a cleanup.
 
-- [ ] **Step 4: Delete the dead CSS**
+- [ ] **Step 3: Confirm the transitional tokens are unused, then delete them**
 
-These rules in `global.css` have zero call sites in any `.astro` file (`.wordmark` matches only the `/brand/wordmark.png` *filename*, never a `class` attribute):
-
-```
-.m3-title
-.logo-slot, .logo-slot--inverse
-.wordmark, .wordmark__top, .wordmark__bottom, .wordmark--inverted, .wordmark--mono
-.flair-video, .flair-video--dim, .flair-video--light
+```bash
+grep -rnE "brand-charcoal|brand-black|brand-red-deep|brand-grey" main-site/src || echo "clean"
 ```
 
-Delete all eleven rules — roughly 70 lines. `.flair-video` in particular is `position: fixed` full-viewport and is not a substitute for `.flair-iso`.
+Expected: `clean`. If anything remains, convert it using the role-token mapping before continuing — do not delete the aliases while they are still referenced.
 
-- [ ] **Step 5: Audit what remains in `global.css` for hardcoded colors**
+Then remove the entire transitional `@theme { … }` block added in Task 2, Step 2. `ui.css` supplies every token the site still uses.
+
+- [ ] **Step 4: Audit what remains in `global.css` for hardcoded colors**
 
 ```bash
 grep -nE "#[0-9a-fA-F]{3,8}|rgba?\(" main-site/src/styles/global.css
 ```
 
-Every hit must be either inside a `box-shadow` (acceptable — shadows are tuned, not themed) or converted to a role token. Expected remaining offenders to fix: `.logo-slot`'s `rgba(0,0,0,…)` values are gone with Step 4; check `.card-lift` and the marquee mask survive untouched.
+Every hit must be either inside a `box-shadow` (acceptable — shadows are tuned, not themed) or converted to a role token. Expected remaining offenders to fix: `.logo-slot`'s `rgba(0,0,0,…)` values are gone with Step 1; check `.card-lift` and the marquee mask survive untouched.
 
-- [ ] **Step 6: Final verification**
+- [ ] **Step 5: Final verification**
 
 ```bash
 bun run --cwd main-site astro check && bun run --cwd main-site build
@@ -893,7 +903,7 @@ Full manual pass — this is the acceptance gate:
 - Nav pill tracks the active route across all four pages.
 - Site notice appears once, then never again.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 6: Commit**
 
 ```bash
 git add -A main-site/src
