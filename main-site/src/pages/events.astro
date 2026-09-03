@@ -42,13 +42,13 @@ const past = events.filter((e) => (e.data.endDate ?? e.data.date) < now);
     </div>
   </section>
 
-  <section class="bg-white py-16">
+  <section class="bg-surface py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10">
         <p class="t-eyebrow text-brand-red">Section Eyebrow</p>
-        <h2 class="t-h2 mt-2 text-2xl text-brand-black sm:text-3xl">Section Heading</h2>
+        <h2 class="t-h2 mt-2 text-2xl text-on-surface sm:text-3xl">Section Heading</h2>
       </div>
-      <div class="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_18px_48px_-30px_rgba(0,0,0,0.25)]">
+      <div class="card-elevated overflow-hidden rounded-2xl border border-outline-variant">
         <iframe
           title="Team 2064 Google Calendar"
           src={GOOGLE_CALENDAR_EMBED_URL}
@@ -61,7 +61,7 @@ const past = events.filter((e) => (e.data.endDate ?? e.data.date) < now);
         <div class="mt-16">
           <div class="mb-8">
             <p class="t-eyebrow text-brand-red">Section Eyebrow</p>
-            <h2 class="t-h2 mt-2 text-2xl text-brand-black sm:text-3xl">Section Heading</h2>
+            <h2 class="t-h2 mt-2 text-2xl text-on-surface sm:text-3xl">Section Heading</h2>
           </div>
           <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
             {events.map((event) => <EventCard event={event} />)}

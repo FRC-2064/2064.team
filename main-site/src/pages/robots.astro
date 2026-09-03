@@ -30,12 +30,12 @@ const robots = (await getCollection('robots')).sort((a, b) => {
     </div>
   </section>
 
-  <section class="bg-white py-16">
+  <section class="bg-surface py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       {robots.length === 0 ? (
-        <div class="rounded-2xl border border-dashed border-black/15 bg-brand-bone p-12 text-center">
+        <div class="rounded-2xl border border-dashed border-outline-variant bg-surface-container p-12 text-center">
           <p class="t-eyebrow text-brand-red">No Entries Yet</p>
-          <p class="t-subtitle mt-3 text-black/60">Lorem ipsum placeholder for empty state.</p>
+          <p class="t-subtitle mt-3 text-on-surface-variant">Lorem ipsum placeholder for empty state.</p>
         </div>
       ) : (
         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
