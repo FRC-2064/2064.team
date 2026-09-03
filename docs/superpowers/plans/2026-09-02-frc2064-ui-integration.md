@@ -91,10 +91,12 @@ cd /home/levi/repos/robotics/2064.team && bun install
 This is the guard against the silent-empty-package failure. Run it every time dependencies change:
 
 ```bash
-ls -l node_modules/@frc2064/ui/dist/styles/ui.css \
-      node_modules/@frc2064/ui/dist/index.js \
-      node_modules/@frc2064/ui/dist/components/SiteHeader.svelte
+ls -l main-site/node_modules/@frc2064/ui/dist/styles/ui.css \
+      main-site/node_modules/@frc2064/ui/dist/index.js \
+      main-site/node_modules/@frc2064/ui/dist/components/SiteHeader.svelte
 ```
+
+Note the path: bun installs workspace dependencies under `main-site/node_modules/`, not the repo-root `node_modules/` (which holds only the root package's own devDependencies). Root-level paths will report a false failure.
 
 Expected: all three exist, and `ui.css` is exactly 1,347 lines (`wc -l` it).
 If any are missing, the tarball did not unpack as expected. Do not continue and do not work around it — report BLOCKED.
@@ -914,5 +916,5 @@ Still worth confirming once before the first deploy:
 
 ```bash
 rm -rf node_modules && bun install
-wc -l node_modules/@frc2064/ui/dist/styles/ui.css   # expect 1347
+wc -l main-site/node_modules/@frc2064/ui/dist/styles/ui.css   # expect 1347
 ```
