@@ -43,7 +43,7 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
           </p>
           <div class="mt-8 flex flex-wrap gap-3">
             <a class="btn btn-filled" href={`mailto:${SPONSOR_CONTACT_EMAIL}`}>Become a Sponsor</a>
-            <a class="btn btn-outlined" href={HACK_CLUB_DONATION_URL} target="_blank" rel="noreferrer">
+            <a class="btn btn-on-brand" href={HACK_CLUB_DONATION_URL} target="_blank" rel="noreferrer">
               Donate via Hack Club
             </a>
           </div>
@@ -67,7 +67,7 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 flex items-end justify-between">
         <div>
-          <p class="t-eyebrow text-brand-red">Current Sponsors</p>
+          <p class="t-eyebrow text-primary">Current Sponsors</p>
           <h2 class="t-h2 mt-2 text-3xl text-on-surface sm:text-4xl">Organizations behind the build season</h2>
         </div>
         <span class="t-h3 hidden text-on-surface-variant/40 sm:block">{String(sponsors.length).padStart(2, '0')}</span>
@@ -89,7 +89,7 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
   <section class="bg-surface-container py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="mb-10 max-w-2xl">
-        <p class="t-eyebrow text-brand-red">Section Eyebrow</p>
+        <p class="t-eyebrow text-primary">Section Eyebrow</p>
         <h2 class="t-h2 mt-2 text-3xl text-on-surface sm:text-4xl">Section Heading</h2>
         <p class="t-subtitle mt-4 text-on-surface-variant">{placeholderBody}</p>
       </div>
@@ -105,7 +105,7 @@ const placeholderBody = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit
                 : 'border-outline-variant bg-surface-container-lowest hover:border-brand-red'
             ]}>
               <div class="relative">
-                <p class="t-eyebrow text-brand-red">
+                <p class:list={['t-eyebrow', featured ? 'text-brand-red' : 'text-primary']}>
                   Tier {String(index + 1).padStart(2, '0')}
                 </p>
                 <h3 class:list={['t-h2 mt-3 text-2xl', featured ? 'text-white' : 'text-on-surface']}>

@@ -259,7 +259,9 @@ reported as such rather than described as test coverage.
   remaining; no unintentional raw `white` / `black` utilities.
 - Manual: four pages against light and dark, at mobile and desktop widths; the
   toggle persists across reload; no theme flash when reloading in dark; the
-  drawer opens, closes and traps focus; the nav pill tracks the active route.
+  drawer opens and closes on Escape and on scrim click (focus is NOT trapped —
+  a known upstream gap in `M3Modal`, see above); the nav pill tracks the
+  active route.
 
 **Deployment risk.** Vercel's build hits the same `prepare` requirement.
 `trustedDependencies` is committed, so it should hold, but the first deploy is

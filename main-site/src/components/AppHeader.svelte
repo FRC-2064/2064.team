@@ -35,6 +35,8 @@
     type="button"
     class="icon-btn md:hidden"
     title="Open menu"
+    aria-label="Open menu"
+    aria-expanded={drawerOpen}
     onclick={() => (drawerOpen = true)}
   >
     <Menu size={20} />

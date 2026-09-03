@@ -177,4 +177,34 @@ a {
   transform: translateY(-3px);
   border-color: var(--color-brand-red);
 }
+
+/* ── Buttons on fixed brand surfaces ───────────────────────────────────── */
+
+  /* Buttons sitting on the fixed brand surfaces (bg-brand-ink / bg-brand-red).
+     The library's themed variants cannot be used there: .btn-outlined paints its
+     label in --color-primary, which is #CD2030 in light mode — the same value as
+     --color-brand-red — so it renders invisibly on the red CTA. This restores the
+     white-on-brand treatment the old M3Button `ghost` variant provided. */
+  .btn-on-brand {
+    border: 1px solid rgb(255 255 255 / 0.35);
+    background: rgb(255 255 255 / 0.06);
+    color: #ffffff;
+  }
+
+  .btn-on-brand:hover {
+    border-color: #ffffff;
+    background: rgb(255 255 255 / 0.12);
+  }
+
+  .btn-on-brand:focus-visible {
+    outline-color: #ffffff;
+  }
+
+  /* The library's .list-row styles [aria-pressed] but not [aria-current], so the
+     drawer's active route would otherwise look identical to the others. */
+  .list-row[aria-current='page'] {
+    background: var(--color-secondary-container);
+    color: var(--color-on-secondary-container);
+    font-weight: 600;
+  }
 } /* end @layer components */

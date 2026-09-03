@@ -48,7 +48,7 @@ const galleryTiles = [
         </p>
         <div class="mt-10 flex flex-wrap gap-3">
           <a class="btn btn-filled" href="/robots/">View Robots</a>
-          <a class="btn btn-outlined" href="/events/">Upcoming Events</a>
+          <a class="btn btn-on-brand" href="/events/">Upcoming Events</a>
         </div>
 
         <div class="mt-14 inline-flex items-center gap-4 border-t border-white/10 pt-8">
@@ -76,8 +76,8 @@ const galleryTiles = [
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex items-center gap-6">
         <div class="shrink-0">
-          <p class="t-eyebrow text-brand-red">Sponsored By</p>
-          <p class="t-subscript mt-1 text-on-surface-variant/60">Teams that power our season</p>
+          <p class="t-eyebrow text-primary">Sponsored By</p>
+          <p class="t-subscript mt-1 text-on-surface-variant">Teams that power our season</p>
         </div>
         <div class="sponsor-marquee-window relative flex-1 overflow-hidden">
           <div class="marquee gap-6">
@@ -104,7 +104,7 @@ const galleryTiles = [
   <section class="bg-surface py-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl">
-        <p class="t-eyebrow inline-flex items-center gap-3 text-brand-red">
+        <p class="t-eyebrow inline-flex items-center gap-3 text-primary">
           <span class="brand-rule"></span>
           Section Eyebrow
         </p>
@@ -120,7 +120,7 @@ const galleryTiles = [
             <span class="absolute right-6 top-6 t-h2 text-3xl text-on-surface-variant/20 transition group-hover:text-brand-red/25">
               {String(index + 1).padStart(2, '0')}
             </span>
-            <p class="t-eyebrow text-brand-red">{pillar.eyebrow}</p>
+            <p class="t-eyebrow text-primary">{pillar.eyebrow}</p>
             <h3 class="t-h3 mt-3 text-2xl text-on-surface">{pillar.title}</h3>
             <p class="t-body mt-3 text-on-surface-variant">{placeholderBody}</p>
             <span class="brand-rule mt-6 block"></span>
@@ -135,7 +135,7 @@ const galleryTiles = [
     <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
         <div>
-          <p class="t-eyebrow inline-flex items-center gap-3 text-brand-red">
+          <p class="t-eyebrow inline-flex items-center gap-3 text-primary">
             <span class="brand-rule"></span>
             Section Eyebrow
           </p>
@@ -150,7 +150,7 @@ const galleryTiles = [
         {galleryTiles.map((photo, index) => (
           <div class={`group relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-highest ${photo.span}`}>
             <div class="relative flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
-              <span class="t-eyebrow text-brand-red">Photo {String(index + 1).padStart(2, '0')}</span>
+              <span class="t-eyebrow text-primary">Photo {String(index + 1).padStart(2, '0')}</span>
               <span class="t-subscript text-on-surface-variant">{photo.label}</span>
             </div>
           </div>
@@ -167,8 +167,8 @@ const galleryTiles = [
         <h2 class="t-h2 mt-3 text-4xl text-white sm:text-5xl">Call To Action Heading.</h2>
       </div>
       <div class="flex flex-wrap gap-3">
-        <a class="btn btn-tonal" href="/sponsors/">Primary Action</a>
-        <a class="btn btn-outlined" href="/events/">Secondary Action</a>
+        <a class="btn btn-on-brand" href="/sponsors/">Primary Action</a>
+        <a class="btn btn-on-brand" href="/events/">Secondary Action</a>
       </div>
     </div>
   </section>
