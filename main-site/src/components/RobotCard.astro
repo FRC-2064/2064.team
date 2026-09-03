@@ -9,7 +9,7 @@ const { robot } = Astro.props;
 const { name, season, game, summary, image, techBinderUrl, onshapeUrl } = robot.data;
 ---
 
-<article class="group card-lift relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_8px_28px_-20px_rgba(0,0,0,0.25)] transition hover:-translate-y-1 hover:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.3)]">
+<article class="group card-lift card-elevated relative flex h-full flex-col overflow-hidden border border-outline-variant transition hover:-translate-y-1">
   
   {/* ── IMAGE HEADER WITH FALLBACK ── */}
   <div class="relative aspect-[4/3] w-full overflow-hidden bg-brand-ink">
@@ -39,21 +39,21 @@ const { name, season, game, summary, image, techBinderUrl, onshapeUrl } = robot.
   <div class="flex flex-1 flex-col gap-4 p-6">
     <div>
       <span class="brand-rule"></span>
-      <h2 class="t-h3 mt-3 text-2xl text-brand-black">{name}</h2>
+      <h2 class="t-h3 mt-3 text-2xl text-on-surface">{name}</h2>
     </div>
-    
-    <p class="t-body flex-1 text-black/65">{summary}</p>
-    
+
+    <p class="t-body flex-1 text-on-surface-variant">{summary}</p>
+
     <div class="flex flex-wrap gap-2">
       {techBinderUrl ? (
         <a class="btn btn-filled" href={techBinderUrl} target="_blank" rel="noreferrer">Tech Binder</a>
       ) : (
-        <span class="btn btn-filled pointer-events-none opacity-45" aria-disabled="true">Tech Binder</span>
+        <span class="btn btn-filled pointer-events-none opacity-[0.38]" aria-disabled="true">Tech Binder</span>
       )}
       {onshapeUrl ? (
         <a class="btn btn-outlined" href={onshapeUrl} target="_blank" rel="noreferrer">Onshape</a>
       ) : (
-        <span class="btn btn-outlined pointer-events-none opacity-45" aria-disabled="true">Onshape</span>
+        <span class="btn btn-outlined pointer-events-none opacity-[0.38]" aria-disabled="true">Onshape</span>
       )}
     </div>
   </div>
