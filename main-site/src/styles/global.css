@@ -1,16 +1,6 @@
 @import "tailwindcss";
 @import "@frc2064/ui/ui.css";
 
-@theme {
-  /* TRANSITIONAL — the four brand colors ui.css does not define. Every
-     usage is converted to role tokens in Tasks 6-8; this block is deleted
-     in Task 9. Do not add anything here. */
-  --color-brand-charcoal: #414143;
-  --color-brand-black: #000000;
-  --color-brand-red-deep: #A4111F;
-  --color-brand-grey: #808285;
-}
-
 :root {
   color: var(--color-on-surface);
   background: var(--color-surface);
@@ -34,8 +24,8 @@ a {
 }
 
 ::selection {
-  background-color: rgba(205, 32, 48, 0.85);
-  color: #ffffff;
+  background-color: color-mix(in srgb, var(--color-brand-red) 85%, transparent);
+  color: var(--color-brand-bone);
 }
 
 @layer components {
@@ -81,84 +71,6 @@ a {
   line-height: 1.4;
 }
 
-/* Backwards compatibility */
-.m3-title {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-/* ── Wordmark (synthetic — matches Panther Project lockup) ─────────────── */
-
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.85;
-  font-style: italic;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-.wordmark__top {
-  color: var(--color-brand-red);
-  letter-spacing: 0.01em;
-  -webkit-text-stroke: 0;
-}
-
-.wordmark__bottom {
-  color: var(--color-brand-black);
-  letter-spacing: -0.04em;
-  font-size: 1.6em;
-  text-shadow:
-    -1px -1px 0 #fff,
-    1px -1px 0 #fff,
-    -1px 1px 0 #fff,
-    1px 1px 0 #fff;
-}
-
-.wordmark--inverted .wordmark__bottom {
-  color: var(--color-brand-white);
-  text-shadow:
-    -1px -1px 0 var(--color-brand-black),
-    1px -1px 0 var(--color-brand-black),
-    -1px 1px 0 var(--color-brand-black),
-    1px 1px 0 var(--color-brand-black);
-}
-
-.wordmark--mono .wordmark__top,
-.wordmark--mono .wordmark__bottom {
-  color: var(--color-brand-black);
-  text-shadow: none;
-}
-
-/* --- Video background flair --- */
-
-.flair-video {
-  position: fixed; /* Keeps it locked to the viewport */
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover; /* Ensures the video fills the screen without stretching */
-  z-index: -1; /* Pushes it behind all your text and layout */
-  pointer-events: none; /* Prevents the video from stealing mouse clicks */
-  
-  /* To match your old isogrid's subtle look, we drop the opacity here */
-  opacity: 0.14; 
-}
-
-/* If you still need your --dim and --light variations for different themes: */
-
-.flair-video--dim {
-  opacity: 0.10; /* Mimics your rgba(255, 255, 255, 0.10) logic */
-}
-
-.flair-video--light {
-  opacity: 0.06; /* Mimics your rgba(0, 0, 0, 0.06) logic */
-}
-
 /* ── Decorative red rule ───────────────────────────────────────────────── */
 
 .brand-rule {
@@ -166,31 +78,6 @@ a {
   width: 2.5rem;
   height: 4px;
   background: var(--color-brand-red);
-}
-
-/* ── Logo placeholder boxes ────────────────────────────────────────────── */
-
-.logo-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 4rem;
-  min-width: 9rem;
-  border-radius: 0.5rem;
-  border: 1.5px dashed rgba(0, 0, 0, 0.18);
-  background: rgba(0, 0, 0, 0.02);
-  color: rgba(0, 0, 0, 0.45);
-  font-weight: 900;
-  font-style: italic;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.logo-slot--inverse {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Sponsor logos ─────────────────────────────────────────────────────── */

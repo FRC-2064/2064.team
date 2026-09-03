@@ -149,7 +149,6 @@ const galleryTiles = [
       <div class="mt-12 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:grid-rows-2">
         {galleryTiles.map((photo, index) => (
           <div class={`group relative overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-highest ${photo.span}`}>
-            <div class="flair-iso flair-iso--dim absolute inset-0 opacity-70"></div>
             <div class="relative flex h-full w-full flex-col items-center justify-center gap-2 p-4 text-center">
               <span class="t-eyebrow text-brand-red">Photo {String(index + 1).padStart(2, '0')}</span>
               <span class="t-subscript text-on-surface-variant">{photo.label}</span>
