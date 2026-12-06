@@ -1,145 +1,171 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import M3Button from '../components/M3Button.astro';
-import { HACK_CLUB_DONATION_URL, SPONSOR_CONTACT_EMAIL, sponsors } from '../data/site';
-
-const tiers = [
-  {
-    level: 'Platinum Partner',
-    range: '$5,000+',
-    perks: [
-      'Large logo placement prominently displayed on competition robot',
-      'Prime logo sizing on team competition banner and pit display',
-      'Featured spotlight across team social media channels and website'
-    ]
-  },
-  {
-    level: 'Gold Partner',
-    range: '$2,000 - $4,999',
-    perks: [
-      'Medium logo placement on competition robot and team banner',
-      'Logo recognition on the official Team 2064 sponsor page',
-      'Social media shoutout during the build and competition season'
-    ]
-  },
-  {
-    level: 'Silver Partner',
-    range: '$1000 - $1,999',
-    perks: [
-      'Standard logo placement on the team banner and website',
-      'Name recognition in competition pit displays'
-    ]
-  },
-  {
-    level: 'Bronze Supporter',
-    range: '$100 - $999',
-    perks: [
-      'Company or individual name listed on our website sponsor page',
-      'Our heartfelt gratitude for powering local STEM education'
-    ]
-  }
-];
+import {
+  HACK_CLUB_DONATION_URL,
+  SPONSOR_CONTACT_EMAIL,
+  sponsorTiers,
+  sponsors
+} from '../data/site';
 ---
 
-<BaseLayout title="Sponsors & Support | FRC Team 2064 | The Panther Project">
-  <section class="relative isolate overflow-hidden bg-brand-ink text-white">
-    <div class="flair-iso flair-iso--dim absolute inset-0 opacity-80"></div>
-    <div class="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-      <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+<BaseLayout
+  title="Sponsors | 2064 | The Panther Project"
+  description="Meet the companies and community partners backing FRC Team 2064 and learn how to sponsor The Panther Project."
+>
+  <section class="mx-auto max-w-7xl px-4 pt-3 pb-10 sm:px-6 lg:px-8">
+    <div class="brand-hero-band p-7 sm:p-11 lg:p-12">
+      <div class="flair-iso flair-iso-on-dark" aria-hidden="true"></div>
+
+      <div class="relative z-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
         <div>
-          <p class="t-eyebrow inline-flex items-center gap-3 text-brand-red">
-            <span class="brand-rule"></span>
-            Back The Team
+          <h1 class="brand-display text-5xl text-white sm:text-6xl lg:text-7xl">
+            Our <span style="color: var(--color-brand-red)">Sponsors</span>
+          </h1>
+          <p class="type-body-lg mt-5 max-w-xl" style="color: #C8C9CE">
+            We receive zero school district funding and raise $30,000+ each season through sponsors,
+            grants, and community support to cover robot parts, shop tooling, competition entry
+            fees, and local STEM outreach.
           </p>
-          <h1 class="t-h1 mt-4 text-6xl text-white sm:text-7xl">Our Sponsors</h1>
-          <p class="t-subtitle mt-6 max-w-2xl text-lg text-white/65">
-            FRC Team 2064 relies heavily on community partnerships, grants, and corporate sponsorships to fund machine parts, raw materials, registration fees, and shop tools for our students at Pomperaug High School.
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <M3Button href={`mailto:${SPONSOR_CONTACT_EMAIL}`}>Become a Sponsor</M3Button>
-            <M3Button href={HACK_CLUB_DONATION_URL} variant="ghost" target="_blank" rel="noreferrer">
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a
+              class="btn btn-filled btn-lg no-underline"
+              href={`mailto:${SPONSOR_CONTACT_EMAIL}?subject=FRC%202064%20Sponsorship`}
+            >
+              Become a sponsor
+            </a>
+            <a
+              class="btn btn-on-dark btn-lg no-underline"
+              href={HACK_CLUB_DONATION_URL}
+              target="_blank"
+              rel="noreferrer"
+            >
               Donate via Hack Club
-            </M3Button>
+            </a>
           </div>
         </div>
 
-        <div class="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur">
-          <p class="t-eyebrow text-brand-red">Direct Contact</p>
-          <a href={`mailto:${SPONSOR_CONTACT_EMAIL}`} class="t-h3 mt-3 block break-all text-lg text-white underline decoration-brand-red decoration-2 underline-offset-[6px]">
+        <div class="rounded-3xl p-6" style="background: rgb(255 255 255 / 0.07)">
+          <p class="text-xs font-bold uppercase tracking-[0.12em]" style="color: #FF898E">
+            Direct contact
+          </p>
+          <a
+            href={`mailto:${SPONSOR_CONTACT_EMAIL}`}
+            class="brand-title mt-3 block break-all text-xl text-white underline decoration-2 underline-offset-[6px]"
+            style="text-decoration-color: var(--color-brand-red)"
+          >
             {SPONSOR_CONTACT_EMAIL}
           </a>
-          <p class="t-subscript mt-4 text-white/55">
-            Reach out to discuss corporate matching, in-kind tool donations, or custom partnership opportunities.
+          <p class="type-body-sm mt-4" style="color: #B4B5BA">
+            Tax-deductible donations are accepted online through our 501(c)(3) fiscal sponsor Hack
+            Club Bank or by check payable to Regional School District 15 (Pomperaug Robotics).
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  {/* ── Current sponsors ─────────────────────────────────────────── */}
-  <section class="bg-white py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 flex items-end justify-between">
-        <div>
-          <p class="t-eyebrow text-brand-red">Current Sponsors</p>
-          <h2 class="t-h2 mt-2 text-3xl text-brand-black sm:text-4xl">Organizations behind the build season</h2>
-        </div>
-        <span class="t-h3 hidden text-brand-charcoal/30 sm:block">{String(sponsors.length).padStart(2, '0')}</span>
-      </div>
+  {/* ── CURRENT SPONSORS GRID ─────────────────────────────────────── */}
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="mb-7 flex items-end justify-between gap-4">
+      <h2 class="brand-heading text-3xl sm:text-4xl" style="color: var(--color-on-surface)">
+        Organizations behind the build season
+      </h2>
+      <span
+        class="brand-title type-num hidden text-2xl sm:block"
+        style="color: var(--color-on-surface-subtle)"
+      >
+        {String(sponsors.length).padStart(2, '0')}
+      </span>
+    </div>
 
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-        {sponsors.map((sponsor) => (
-          <article class="sponsor-logo-card sponsor-logo-card--page h-32 w-full sm:h-36">
-            <span class="sponsor-logo-frame sponsor-logo-frame--page">
-              <img src={sponsor.logo} alt={`${sponsor.name} logo`} class="sponsor-logo-image" loading="lazy" />
-            </span>
-          </article>
-        ))}
-      </div>
+    <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-5">
+      {sponsors.map((sponsor) => (
+        <article class="brand-logo-plate h-32 p-5 sm:h-36 sm:p-6" title={sponsor.name}>
+          <img
+            src={sponsor.logo}
+            alt={`${sponsor.name} logo`}
+            class="sponsor-logo-img"
+            loading="lazy"
+          />
+        </article>
+      ))}
     </div>
   </section>
 
-  {/* ── Tiers ───────────────────────────────────────────────────── */}
-  <section class="bg-brand-bone py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10 max-w-2xl">
-        <p class="t-eyebrow text-brand-red">Support Levels</p>
-        <h2 class="t-h2 mt-2 text-3xl text-brand-black sm:text-4xl">Partnership Tiers</h2>
-        <p class="t-subtitle mt-4 text-black/65">Invest in the next generation of engineers, machinists, and problem solvers at Pomperaug High School.</p>
-      </div>
+  {/* ── SPONSORSHIP TIERS ─────────────────────────────────────────── */}
+  <section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
+    <div class="mb-7 max-w-2xl">
+      <h2 class="brand-heading text-3xl sm:text-4xl" style="color: var(--color-on-surface)">
+        Sponsorship tiers
+      </h2>
+      <p class="type-body mt-2.5" style="color: var(--color-on-surface-variant)">
+        We welcome financial sponsorships, in-kind machining and parts donations, and engineering
+        mentorship at every level.
+      </p>
+    </div>
 
-      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-        {tiers.map((tier, index) => {
-          const featured = index === 0;
-          return (
-            <article class:list={[
-              'relative flex flex-col gap-5 overflow-hidden rounded-2xl border p-6 transition',
-              featured
-                ? 'border-transparent bg-brand-ink text-white'
-                : 'border-black/10 bg-white hover:border-brand-red'
-            ]}>
-              {featured && <div class="flair-iso flair-iso--dim absolute inset-0 opacity-50"></div>}
-              <div class="relative">
-                <p class="t-eyebrow text-brand-red">
-                  Tier {String(index + 1).padStart(2, '0')}
-                </p>
-                <h3 class:list={['t-h2 mt-3 text-2xl', featured ? 'text-white' : 'text-brand-black']}>
-                  {tier.level}
-                </h3>
-                <p class:list={['t-h3 mt-1 text-base', featured ? 'text-brand-red' : 'text-brand-charcoal']}>{tier.range}</p>
-              </div>
-              <ul class:list={['relative flex flex-col gap-2.5 text-sm', featured ? 'text-white/75' : 'text-black/65']}>
-                {tier.perks.map((perk) => (
-                  <li class="flex items-start gap-2">
-                    <span class="mt-1 inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-brand-red"></span>
-                    <span>{perk}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          );
-        })}
-      </div>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+      {sponsorTiers.map((tier, index) => (
+        <article
+          class="relative flex flex-col gap-5 overflow-hidden rounded-3xl p-6"
+          style={
+            tier.featured
+              ? 'background: #19191C; color: #FFFFFF;'
+              : 'background: var(--color-surface-container); color: var(--color-on-surface);'
+          }
+        >
+          {tier.featured && (
+            <div class="flair-iso flair-iso-on-dark" aria-hidden="true"></div>
+          )}
+
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <span
+              class={`chip chip-sm ${tier.featured ? '' : index === 1 ? 'chip-primary' : ''}`}
+              style={
+                tier.featured
+                  ? 'background: var(--color-brand-red); color: #ffffff;'
+                  : undefined
+              }
+            >
+              {tier.level}
+            </span>
+          </div>
+
+          <div class="relative z-10">
+            <p class="brand-title type-num text-3xl">{tier.range}</p>
+            <p
+              class="type-body-sm mt-1"
+              style={tier.featured ? 'color: #B4B5BA' : 'color: var(--color-on-surface-variant)'}
+            >
+              Annual contribution or in-kind value
+            </p>
+          </div>
+
+          <ul
+            class="relative z-10 flex flex-1 flex-col gap-2.5 text-sm"
+            style={tier.featured ? 'color: #D2D3D8' : 'color: var(--color-on-surface-variant)'}
+          >
+            {tier.perks.map((perk) => (
+              <li class="flex items-start gap-2.5">
+                <span
+                  class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                  style="background: var(--color-brand-red)"
+                ></span>
+                <span>{perk}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div class="relative z-10 pt-2">
+            <a
+              href={`mailto:${SPONSOR_CONTACT_EMAIL}?subject=${encodeURIComponent(`FRC 2064 ${tier.level} Sponsorship`)}`}
+              class={`btn btn-sm w-full no-underline ${tier.featured ? 'btn-filled' : 'btn-tonal'}`}
+            >
+              Sponsor at {tier.level}
+            </a>
+          </div>
+        </article>
+      ))}
     </div>
   </section>
 </BaseLayout>

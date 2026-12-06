@@ -1,302 +1,115 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
 @import "tailwindcss";
+@import "@frc2064/ui/ui.css";
+@import "@frc2064/ui/brand.css";
 
-@theme {
-  --color-brand-red: #CD2030;
-  --color-brand-red-deep: #A4111F;
-  --color-brand-grey: #808285;
-  --color-brand-charcoal: #414143;
-  --color-brand-ink: #18181a;
-  --color-brand-black: #000000;
-  --color-brand-white: #FFFFFF;
-  --color-brand-bone: #f4f4f5;
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
+
+  a {
+    color: inherit;
+  }
 }
 
-:root {
-  color: #000000;
-  background: #ffffff;
-  font-family: "Roboto", ui-sans-serif, system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+@layer components {
+  /* Website top navigation bar (clean editorial style, not an app tab bar) */
+  .site-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  .site-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    border-radius: var(--shape-full);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+    text-decoration: none;
+    transition:
+      color var(--dur-fast-effects) var(--ease-fast-effects),
+      background-color var(--dur-fast-effects) var(--ease-fast-effects);
+  }
 
-body {
-  min-width: 320px;
-  margin: 0;
-  background: #ffffff;
-}
+  .site-nav-link:hover {
+    color: var(--color-on-surface);
+    background: var(--color-surface-container-high);
+  }
 
-a {
-  color: inherit;
-}
+  .site-nav-link[aria-current='page'] {
+    color: var(--color-on-surface);
+    font-weight: 600;
+  }
 
-::selection {
-  background-color: rgba(205, 32, 48, 0.85);
-  color: #ffffff;
-}
+  .site-nav-link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2.5px;
+    border-radius: var(--shape-full);
+    background: var(--color-brand-red);
+  }
 
-/* ── Typography (per Team 2064 design system) ──────────────────────────── */
+  /* Smooth hover surface lift for marketing cards (tonal shift, zero border/shadow) */
+  .brand-card {
+    border-radius: 24px;
+    background: var(--color-surface-container);
+    transition:
+      background-color var(--dur-fast-effects) var(--ease-fast-effects),
+      transform var(--dur-default-spatial) var(--ease-default-spatial);
+  }
 
-.t-eyebrow {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  font-size: 0.78rem;
-  line-height: 1;
-}
+  .brand-card-interactive:hover {
+    background: var(--color-surface-container-high);
+    transform: translateY(-2px);
+  }
 
-.t-h1 {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
-}
+  /* Sponsor marquee sizing */
+  .sponsor-marquee-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.5rem;
+    height: 3.75rem;
+    padding: 0.65rem 1rem;
+    flex-shrink: 0;
+  }
 
-.t-h2 {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
+  .sponsor-logo-img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
 
-.t-h3 {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.005em;
-  line-height: 1.1;
-}
+  /* Embedded Google Calendar: crisp native white in Light mode,
+     hue-preserving dark graphite inversion in Dark mode */
+  .calendar-frame {
+    display: block;
+    border: 0;
+    border-radius: var(--shape-l);
+    background: #ffffff;
+  }
 
-.t-subtitle {
-  font-weight: 300;
-  letter-spacing: 0.005em;
-  line-height: 1.5;
-}
-
-.t-body {
-  font-weight: 400;
-  line-height: 1.65;
-}
-
-.t-subscript {
-  font-weight: 300;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-
-/* Backwards compatibility */
-.m3-title {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-}
-
-/* ── Wordmark (synthetic — matches Panther Project lockup) ─────────────── */
-
-.wordmark {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 0.85;
-  font-style: italic;
-  font-weight: 900;
-  text-transform: uppercase;
-}
-
-.wordmark__top {
-  color: var(--color-brand-red);
-  letter-spacing: 0.01em;
-  -webkit-text-stroke: 0;
-}
-
-.wordmark__bottom {
-  color: var(--color-brand-black);
-  letter-spacing: -0.04em;
-  font-size: 1.6em;
-  text-shadow:
-    -1px -1px 0 #fff,
-    1px -1px 0 #fff,
-    -1px 1px 0 #fff,
-    1px 1px 0 #fff;
-}
-
-.wordmark--inverted .wordmark__bottom {
-  color: var(--color-brand-white);
-  text-shadow:
-    -1px -1px 0 var(--color-brand-black),
-    1px -1px 0 var(--color-brand-black),
-    -1px 1px 0 var(--color-brand-black),
-    1px 1px 0 var(--color-brand-black);
-}
-
-.wordmark--mono .wordmark__top,
-.wordmark--mono .wordmark__bottom {
-  color: var(--color-brand-black);
-  text-shadow: none;
-}
-
-/* --- Video background flair --- */
-
-.flair-video {
-  position: fixed; /* Keeps it locked to the viewport */
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  object-fit: cover; /* Ensures the video fills the screen without stretching */
-  z-index: -1; /* Pushes it behind all your text and layout */
-  pointer-events: none; /* Prevents the video from stealing mouse clicks */
-  
-  /* To match your old isogrid's subtle look, we drop the opacity here */
-  opacity: 0.14; 
-}
-
-/* If you still need your --dim and --light variations for different themes: */
-
-.flair-video--dim {
-  opacity: 0.10; /* Mimics your rgba(255, 255, 255, 0.10) logic */
-}
-
-.flair-video--light {
-  opacity: 0.06; /* Mimics your rgba(0, 0, 0, 0.06) logic */
-}
-
-/* ── Decorative red rule ───────────────────────────────────────────────── */
-
-.brand-rule {
-  display: inline-block;
-  width: 2.5rem;
-  height: 4px;
-  background: var(--color-brand-red);
-}
-
-/* ── Logo placeholder boxes ────────────────────────────────────────────── */
-
-.logo-slot {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 4rem;
-  min-width: 9rem;
-  border-radius: 0.5rem;
-  border: 1.5px dashed rgba(0, 0, 0, 0.18);
-  background: rgba(0, 0, 0, 0.02);
-  color: rgba(0, 0, 0, 0.45);
-  font-weight: 900;
-  font-style: italic;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.logo-slot--inverse {
-  border-color: rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.45);
-}
-
-/* ── Sponsor logos ─────────────────────────────────────────────────────── */
-
-.sponsor-logo-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 1rem;
-}
-
-.sponsor-marquee-window {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 10%, black 90%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, black 10%, black 90%, transparent 100%);
-}
-
-.sponsor-logo-rail-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 10.5rem;
-  height: 4.75rem;
-  padding: 0.25rem 0.75rem;
-  transition: transform 180ms ease;
-}
-
-.sponsor-logo-rail-item:hover {
-  transform: translateY(-1px);
-}
-
-.sponsor-logo-card--page {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #ffffff;
-  padding: 1.1rem 1.3rem;
-  box-shadow: 0 16px 36px rgba(24, 24, 26, 0.05);
-}
-
-.sponsor-logo-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.sponsor-logo-frame--marquee {
-  height: 2.9rem;
-  max-width: 9rem;
-}
-
-.sponsor-logo-frame--page {
-  height: 4.5rem;
-  max-width: 12rem;
-}
-
-.sponsor-logo-image {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.sponsor-logo-image--muted {
-  filter: grayscale(1) saturate(0) opacity(0.55);
-  transition: filter 180ms ease, opacity 180ms ease;
-}
-
-.sponsor-logo-rail-item:hover .sponsor-logo-image--muted {
-  filter: grayscale(1) saturate(0) opacity(0.82);
-}
-
-/* ── Marquee (sponsors / stats) ────────────────────────────────────────── */
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
-}
-
-/* ── Card hover lift ───────────────────────────────────────────────────── */
-
-.card-lift {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-brand-red);
+  :root[data-theme='dark'] .calendar-frame {
+    filter: invert(0.91) hue-rotate(180deg) contrast(0.94) saturate(0.88);
+  }
 }

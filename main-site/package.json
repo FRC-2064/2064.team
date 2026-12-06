@@ -13,14 +13,13 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^5.0.4",
-    "@astrojs/react": "^5.0.4",
+    "@astrojs/svelte": "^7.0.0",
     "@astrojs/vercel": "^10.0.6",
+    "@frc2064/ui": "https://github.com/FRC-2064/ui/releases/download/v1.1.0/frc2064-ui-1.1.0.tgz",
     "@tailwindcss/vite": "^4.3.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
     "astro": "^6.3.1",
-    "react": "^19.2.6",
-    "react-dom": "^19.2.6",
+    "lucide-svelte": "^0.475.0",
+    "svelte": "^5.20.0",
     "tailwindcss": "^4.3.0"
   }
 }

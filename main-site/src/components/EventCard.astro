@@ -1,24 +1,32 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import M3Button from './M3Button.astro';
 
 interface Props {
   event: CollectionEntry<'events'>;
+  layout?: 'horizontal' | 'card';
+  class?: string;
 }
 
-const { event } = Astro.props;
-const { title, date, endDate, summary, location, image, signupUrl, category } = event.data;
+const { event, layout = 'card', class: className = '' } = Astro.props;
+const { title, date, endDate, summary, location, signupUrl, category } = event.data;
 
-const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short' });
-const dayFormatter = new Intl.DateTimeFormat('en-US', { day: 'numeric' });
-const yearFormatter = new Intl.DateTimeFormat('en-US', { year: 'numeric' });
-
+const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+const dayFormatter = new Intl.DateTimeFormat('en-US', { day: 'numeric', timeZone: 'UTC' });
+const yearFormatter = new Intl.DateTimeFormat('en-US', { year: 'numeric', timeZone: 'UTC' });
 const fullFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   day: 'numeric',
-  year: 'numeric'
+  year: 'numeric',
+  timeZone: 'UTC'
 });
-const fullLabel = endDate ? `${fullFormatter.format(date)} – ${fullFormatter.format(endDate)}` : fullFormatter.format(date);
+
+const fullLabel = endDate
+  ? `${fullFormatter.format(date)} – ${fullFormatter.format(endDate)}`
+  : fullFormatter.format(date);
+
+const todayStart = new Date();
+todayStart.setUTCHours(0, 0, 0, 0);
+const isUpcoming = (endDate ?? date) >= todayStart;
 
 const categoryLabels: Record<string, string> = {
   camp: 'Camp',
@@ -29,40 +37,147 @@ const categoryLabels: Record<string, string> = {
 };
 ---
 
-<article class="group card-lift relative flex h-full flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_8px_28px_-20px_rgba(0,0,0,0.25)]">
-  <div class="relative aspect-[16/9] w-full overflow-hidden">
-    {image ? (
-      <img src={image} alt="" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" />
-    ) : (
-      <div class="relative h-full w-full bg-brand-charcoal">
-        <div class="flair-iso flair-iso--dim absolute inset-0 opacity-80"></div>
-        <div class="relative flex h-full w-full items-center justify-center text-center">
-          <span class="t-eyebrow text-white/60">Event Image Placeholder</span>
-        </div>
-      </div>
-    )}
-
-    <div class="absolute left-4 top-4 flex items-center gap-3">
-      <div class="flex w-14 flex-col items-center overflow-hidden rounded-lg border border-white/30 bg-white/95 text-center shadow-lg backdrop-blur">
-        <span class="block w-full bg-brand-red py-0.5 text-[10px] font-black uppercase tracking-[0.16em] text-white">
-          {monthFormatter.format(date)}
-        </span>
-        <span class="t-h2 block py-1 text-xl text-brand-black leading-none">{dayFormatter.format(date)}</span>
-        <span class="block pb-1 text-[9px] font-bold uppercase tracking-[0.12em] text-brand-charcoal">{yearFormatter.format(date)}</span>
-      </div>
-      <span class="rounded-full bg-brand-black/90 px-3 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-white shadow backdrop-blur">
-        {categoryLabels[category] ?? category}
+{layout === 'horizontal' ? (
+  <article class={`brand-card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-7 ${isUpcoming ? 'brand-card-interactive' : ''} ${className}`}>
+    <div
+      class="flex w-20 shrink-0 flex-col items-center overflow-hidden rounded-2xl text-center"
+      style="background: var(--color-surface-container-high)"
+    >
+      <span
+        class="block w-full py-1 text-[11px] font-bold uppercase tracking-[0.12em]"
+        style={
+          isUpcoming
+            ? 'background: var(--color-brand-red); color: #ffffff'
+            : 'background: var(--color-surface-container-highest); color: var(--color-on-surface-variant)'
+        }
+      >
+        {monthFormatter.format(date)}
+      </span>
+      <span class="brand-title type-num py-1.5 text-2xl leading-none" style="color: var(--color-on-surface)">
+        {dayFormatter.format(date)}
+      </span>
+      <span class="type-label-sm type-num pb-1.5" style="color: var(--color-on-surface-variant)">
+        {yearFormatter.format(date)}
       </span>
     </div>
-  </div>
 
-  <div class="flex flex-1 flex-col gap-4 p-6">
-    <div>
-      <h2 class="t-h3 text-2xl text-brand-black">{title}</h2>
-      {location && <p class="t-subscript mt-1 text-brand-charcoal">{location}</p>}
-      <p class="t-subscript mt-1 text-black/45">{fullLabel}</p>
+    <div class="min-w-0 flex-1 space-y-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class={`chip chip-sm ${isUpcoming ? 'chip-primary' : 'chip-neutral'}`}>
+          {categoryLabels[category] ?? category}
+        </span>
+        {isUpcoming && signupUrl && (
+          <span class="chip chip-sm chip-success">Registration open</span>
+        )}
+        {!isUpcoming && (
+          <span class="chip chip-sm chip-neutral">Completed</span>
+        )}
+        {location && (
+          <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
+            {location}
+          </span>
+        )}
+      </div>
+
+      <h3 class="brand-title text-2xl" style="color: var(--color-on-surface)">
+        {title}
+      </h3>
+
+      <p class="type-body" style="color: var(--color-on-surface-variant)">
+        {summary}
+      </p>
+
+      <p class="type-body-sm type-num" style="color: var(--color-on-surface-subtle)">
+        {fullLabel}
+      </p>
     </div>
-    <p class="t-body flex-1 text-black/65">{summary}</p>
-    <M3Button href={signupUrl} disabled={!signupUrl} target="_blank" rel="noreferrer">Sign Up</M3Button>
-  </div>
-</article>
+
+    {isUpcoming && signupUrl && (
+      <div class="shrink-0">
+        <a
+          class="btn btn-filled no-underline"
+          href={signupUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Sign up
+        </a>
+      </div>
+    )}
+  </article>
+) : (
+  <article class={`brand-card flex h-full flex-col gap-5 p-7 ${isUpcoming ? 'brand-card-interactive' : ''} ${className}`}>
+    <div class="flex items-start justify-between gap-4">
+      <div
+        class="flex w-16 shrink-0 flex-col items-center overflow-hidden rounded-2xl text-center"
+        style="background: var(--color-surface-container-high)"
+      >
+        <span
+          class="block w-full py-1 text-[10px] font-bold uppercase tracking-[0.12em]"
+          style={
+            isUpcoming
+              ? 'background: var(--color-brand-red); color: #ffffff'
+              : 'background: var(--color-surface-container-highest); color: var(--color-on-surface-variant)'
+          }
+        >
+          {monthFormatter.format(date)}
+        </span>
+        <span class="brand-title type-num py-1.5 text-2xl leading-none" style="color: var(--color-on-surface)">
+          {dayFormatter.format(date)}
+        </span>
+        <span class="type-label-sm type-num pb-1.5" style="color: var(--color-on-surface-variant)">
+          {yearFormatter.format(date)}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap justify-end gap-1.5">
+        <span class={`chip chip-sm ${isUpcoming ? 'chip-primary' : 'chip-neutral'}`}>
+          {categoryLabels[category] ?? category}
+        </span>
+        {isUpcoming && signupUrl && (
+          <span class="chip chip-sm chip-success">Registration open</span>
+        )}
+        {!isUpcoming && (
+          <span class="chip chip-sm chip-neutral">Completed</span>
+        )}
+      </div>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="brand-title text-2xl" style="color: var(--color-on-surface)">
+        {title}
+      </h3>
+      {location && (
+        <p class="type-body-sm" style="color: var(--color-on-surface-variant)">
+          {location}
+        </p>
+      )}
+      <p class="type-body-sm type-num" style="color: var(--color-on-surface-subtle)">
+        {fullLabel}
+      </p>
+    </div>
+
+    <p class="type-body flex-1" style="color: var(--color-on-surface-variant)">
+      {summary}
+    </p>
+
+    {isUpcoming && (
+      <div class="pt-1">
+        {signupUrl ? (
+          <a
+            class="btn btn-filled btn-sm no-underline"
+            href={signupUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Sign up
+          </a>
+        ) : (
+          <span class="btn btn-tonal btn-sm pointer-events-none opacity-45" aria-disabled="true">
+            Details coming soon
+          </span>
+        )}
+      </div>
+    )}
+  </article>
+)}

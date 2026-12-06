@@ -12,6 +12,7 @@ const robots = defineCollection({
     image: z.string().optional(),
     techBinderUrl: z.url().optional(),
     onshapeUrl: z.url().optional(),
+    codeUrl: z.url().optional(),
     featured: z.boolean().default(false),
     order: z.number().optional()
   })

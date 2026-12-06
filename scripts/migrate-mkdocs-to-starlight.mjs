@@ -140,7 +140,9 @@ function transformMarkdown(source, variables, sourcePath) {
   const normalized = normalizeLinks(substituted, sourcePath);
   const converted = convertAdmonitions(normalized);
   const fallbackTitle = sourcePath.replace(/^docs\//, '').replace(/\.md$/, '').split('/').at(-1) ?? 'Docs';
-  return withFrontmatter(converted, titleFrom(converted, fallbackTitle));
+  const title = titleFrom(converted, fallbackTitle);
+  const withoutDuplicateH1 = converted.replace(/^\s*#\s+[^\n]+\n+/, '');
+  return withFrontmatter(withoutDuplicateH1, title);
 }
 
 async function writeEnsured(path, data) {

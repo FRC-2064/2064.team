@@ -1,5 +1,12 @@
 ---
-import { getDocsUrl, SPONSOR_CONTACT_EMAIL } from '../data/site';
+import {
+  DISCORD_INVITE_URL,
+  GITHUB_ORG_URL,
+  HACK_CLUB_DONATION_URL,
+  INSTAGRAM_URL,
+  SPONSOR_CONTACT_EMAIL,
+  getDocsUrl
+} from '../data/site';
 
 const docsUrl = getDocsUrl(import.meta.env.DEV);
 
@@ -7,25 +14,25 @@ const navColumns = [
   {
     heading: 'Team',
     links: [
-      { href: '/robots/', label: 'Robots' },
-      { href: '/events/', label: 'Events' },
-      { href: '/sponsors/', label: 'Sponsors' }
+      { href: '/robots/', label: 'Robots', newTab: false },
+      { href: '/events/', label: 'Events', newTab: false },
+      { href: '/sponsors/', label: 'Sponsors', newTab: false }
     ]
   },
   {
     heading: 'Resources',
     links: [
-      { href: docsUrl, label: 'Docs Site' },
-      { href: 'https://www.firstinspires.org/robotics/frc', label: 'FIRST FRC', external: true, newTab: true },
-      { href: 'mailto:' + SPONSOR_CONTACT_EMAIL, label: 'Contact' }
+      { href: docsUrl, label: '2064 Docs', newTab: false },
+      { href: GITHUB_ORG_URL, label: 'GitHub', newTab: true },
+      { href: 'https://www.firstinspires.org/robotics/frc', label: 'FIRST FRC', newTab: true }
     ]
   },
   {
     heading: 'Community',
     links: [
-      { href: '#', label: 'Pomperaug Robotics' },
-      { href: '#', label: 'Outreach' },
-      { href: '#', label: 'Donate' }
+      { href: HACK_CLUB_DONATION_URL, label: 'Donate (Hack Club)', newTab: true },
+      { href: INSTAGRAM_URL, label: 'Instagram @frc2064', newTab: true },
+      { href: DISCORD_INVITE_URL, label: 'Member Discord', newTab: true }
     ]
   }
 ];
@@ -33,58 +40,65 @@ const navColumns = [
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative isolate overflow-hidden bg-brand-ink text-white">
-  <div class="flair-iso flair-iso--dim absolute inset-0 -z-10 opacity-60"></div>
-  <div class="absolute inset-x-0 top-0 -z-10 h-[3px] bg-brand-red"></div>
+<footer class="relative isolate overflow-hidden text-white" style="background: #121213">
+  <div class="h-[3px] w-full" style="background: var(--color-brand-red)"></div>
+  <div class="flair-iso" style="background-color: rgb(255 255 255 / 0.05)" aria-hidden="true"></div>
 
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.4fr_2fr] lg:px-8">
-    <div>
-      <div class="rounded-xl bg-white p-4">
-        <img
-          src="/brand/wordmark.png"
-          alt="Panther Project 2064"
-          class="h-10 object-contain"
-          height="40"
-        />
+  <div class="relative z-10 mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-12 lg:grid-cols-[1.35fr_2fr]">
+      <div>
+        <a href="/" class="inline-flex items-center no-underline" aria-label="2064 The Panther Project home">
+          <img
+            src="/brand/wordmark.png"
+            alt="Panther Project 2064"
+            class="h-10 w-auto object-contain"
+            height="40"
+          />
+        </a>
+        <p class="type-body mt-5 max-w-sm" style="color: #B4B5BA">
+          Pomperaug High School · 234 Judd Rd, Southbury, CT. Competing in the FIRST Robotics
+          Competition since 2007.
+        </p>
+        <a
+          href={`mailto:${SPONSOR_CONTACT_EMAIL}`}
+          class="mt-5 inline-flex items-center gap-2 text-sm font-bold text-white underline decoration-2 underline-offset-[6px] transition hover:opacity-85"
+          style="text-decoration-color: var(--color-brand-red)"
+        >
+          {SPONSOR_CONTACT_EMAIL}
+        </a>
       </div>
-      <p class="t-subtitle mt-6 max-w-sm text-white/65">
-        Empowering students through competitive robotics.
-      </p>
-      <a
-        href={`mailto:${SPONSOR_CONTACT_EMAIL}`}
-        class="mt-6 inline-flex items-center gap-2 text-sm font-black uppercase tracking-wider text-white underline decoration-brand-red decoration-2 underline-offset-[6px] transition hover:decoration-4"
-      >
-        {SPONSOR_CONTACT_EMAIL}
-      </a>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        {navColumns.map((column) => (
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.12em]" style="color: #FF898E">
+              {column.heading}
+            </p>
+            <ul class="mt-4 space-y-2.5 text-sm" style="color: #C8C9CE">
+              {column.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    target={link.newTab ? '_blank' : undefined}
+                    rel={link.newTab ? 'noreferrer' : undefined}
+                    class="no-underline transition hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
 
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
-      {navColumns.map((column) => (
-        <div>
-          <p class="t-eyebrow text-brand-red">{column.heading}</p>
-          <ul class="mt-4 space-y-2.5 text-sm text-white/80">
-            {column.links.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target={link.newTab ? '_blank' : undefined}
-                  rel={link.newTab ? 'noreferrer' : undefined}
-                  class="transition hover:text-white"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  </div>
-
-  <div class="border-t border-white/10">
-    <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 px-4 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-      <p class="t-subscript">© {year} FRC Team 2064 · The Panther Project</p>
-      <p class="t-subscript">"The robot is just the excuse we use to learn how to work together."</p>
+    <div
+      class="mt-12 flex flex-col items-start justify-between gap-2 pt-6 text-xs sm:flex-row sm:items-center"
+      style="color: #808285"
+    >
+      <p class="type-num">© {year} FRC Team 2064 · The Panther Project (Pomperaug Robotics)</p>
+      <p>Southbury &amp; Middlebury, Connecticut · Region 15</p>
     </div>
   </div>
 </footer>
