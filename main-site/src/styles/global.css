@@ -1,210 +1,115 @@
 @import "tailwindcss";
 @import "@frc2064/ui/ui.css";
+@import "@frc2064/ui/brand.css";
 
-:root {
-  color: var(--color-on-surface);
-  background: var(--color-surface);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-html {
-  scroll-behavior: smooth;
-}
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: var(--color-surface);
+    color: var(--color-on-surface);
+  }
 
-body {
-  min-width: 320px;
-  margin: 0;
-  background: var(--color-surface);
-}
-
-a {
-  color: inherit;
-}
-
-::selection {
-  background-color: color-mix(in srgb, var(--color-brand-red) 85%, transparent);
-  color: var(--color-brand-bone);
+  a {
+    color: inherit;
+  }
 }
 
 @layer components {
-/* ── Typography (per Team 2064 design system) ──────────────────────────── */
-
-.t-h1 {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.015em;
-  line-height: 0.95;
-}
-
-.t-h2 {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
-  line-height: 1;
-}
-
-.t-h3 {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.005em;
-  line-height: 1.1;
-}
-
-.t-subtitle {
-  font-weight: 300;
-  letter-spacing: 0.005em;
-  line-height: 1.5;
-}
-
-.t-body {
-  font-weight: 400;
-  line-height: 1.65;
-}
-
-.t-subscript {
-  font-weight: 300;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  line-height: 1.4;
-}
-
-/* ── Decorative red rule ───────────────────────────────────────────────── */
-
-.brand-rule {
-  display: inline-block;
-  width: 2.5rem;
-  height: 4px;
-  background: var(--color-brand-red);
-}
-
-/* ── Sponsor logos ─────────────────────────────────────────────────────── */
-
-.sponsor-logo-card {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 1rem;
-}
-
-.sponsor-marquee-window {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, black 10%, black 90%, transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, black 10%, black 90%, transparent 100%);
-}
-
-.sponsor-logo-rail-item {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 10.5rem;
-  height: 4.75rem;
-  padding: 0.25rem 0.75rem;
-  transition: transform 180ms ease;
-}
-
-.sponsor-logo-rail-item:hover {
-  transform: translateY(-1px);
-}
-
-.sponsor-logo-card--page {
-  border: 1px solid var(--color-outline-variant);
-  background: var(--color-surface-container-lowest);
-  padding: 1.1rem 1.3rem;
-  box-shadow: 0 16px 36px rgba(24, 24, 26, 0.05);
-}
-
-.sponsor-logo-frame {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-}
-
-.sponsor-logo-frame--marquee {
-  height: 2.9rem;
-  max-width: 9rem;
-}
-
-.sponsor-logo-frame--page {
-  height: 4.5rem;
-  max-width: 12rem;
-}
-
-.sponsor-logo-image {
-  width: auto;
-  max-width: 100%;
-  height: auto;
-  max-height: 100%;
-  object-fit: contain;
-}
-
-.sponsor-logo-image--muted {
-  filter: grayscale(1) saturate(0) opacity(0.55);
-  transition: filter 180ms ease, opacity 180ms ease;
-}
-
-.sponsor-logo-rail-item:hover .sponsor-logo-image--muted {
-  filter: grayscale(1) saturate(0) opacity(0.82);
-}
-
-/* ── Marquee (sponsors / stats) ────────────────────────────────────────── */
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.marquee {
-  display: flex;
-  width: max-content;
-  animation: marquee 38s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .marquee { animation: none; }
-}
-
-/* ── Card hover lift ───────────────────────────────────────────────────── */
-
-.card-lift {
-  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-brand-red);
-}
-
-/* ── Buttons on fixed brand surfaces ───────────────────────────────────── */
-
-  /* Buttons sitting on the fixed brand surfaces (bg-brand-ink / bg-brand-red).
-     The library's themed variants cannot be used there: .btn-outlined paints its
-     label in --color-primary, which is #CD2030 in light mode — the same value as
-     --color-brand-red — so it renders invisibly on the red CTA. This restores the
-     white-on-brand treatment the old M3Button `ghost` variant provided. */
-  .btn-on-brand {
-    border: 1px solid rgb(255 255 255 / 0.35);
-    background: rgb(255 255 255 / 0.06);
-    color: #ffffff;
+  /* Website top navigation bar (clean editorial style, not an app tab bar) */
+  .site-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
   }
 
-  .btn-on-brand:hover {
-    border-color: #ffffff;
-    background: rgb(255 255 255 / 0.12);
+  .site-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 14px;
+    border-radius: var(--shape-full);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-on-surface-variant);
+    text-decoration: none;
+    transition:
+      color var(--dur-fast-effects) var(--ease-fast-effects),
+      background-color var(--dur-fast-effects) var(--ease-fast-effects);
   }
 
-  .btn-on-brand:focus-visible {
-    outline-color: #ffffff;
+  .site-nav-link:hover {
+    color: var(--color-on-surface);
+    background: var(--color-surface-container-high);
   }
 
-  /* The library's .list-row styles [aria-pressed] but not [aria-current], so the
-     drawer's active route would otherwise look identical to the others. */
-  .list-row[aria-current='page'] {
-    background: var(--color-secondary-container);
-    color: var(--color-on-secondary-container);
+  .site-nav-link[aria-current='page'] {
+    color: var(--color-on-surface);
     font-weight: 600;
   }
-} /* end @layer components */
+
+  .site-nav-link[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 2px;
+    height: 2.5px;
+    border-radius: var(--shape-full);
+    background: var(--color-brand-red);
+  }
+
+  /* Smooth hover surface lift for marketing cards (tonal shift, zero border/shadow) */
+  .brand-card {
+    border-radius: 24px;
+    background: var(--color-surface-container);
+    transition:
+      background-color var(--dur-fast-effects) var(--ease-fast-effects),
+      transform var(--dur-default-spatial) var(--ease-default-spatial);
+  }
+
+  .brand-card-interactive:hover {
+    background: var(--color-surface-container-high);
+    transform: translateY(-2px);
+  }
+
+  /* Sponsor marquee sizing */
+  .sponsor-marquee-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 10.5rem;
+    height: 3.75rem;
+    padding: 0.65rem 1rem;
+    flex-shrink: 0;
+  }
+
+  .sponsor-logo-img {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Embedded Google Calendar: crisp native white in Light mode,
+     hue-preserving dark graphite inversion in Dark mode */
+  .calendar-frame {
+    display: block;
+    border: 0;
+    border-radius: var(--shape-l);
+    background: #ffffff;
+  }
+
+  :root[data-theme='dark'] .calendar-frame {
+    filter: invert(0.91) hue-rotate(180deg) contrast(0.94) saturate(0.88);
+  }
+}

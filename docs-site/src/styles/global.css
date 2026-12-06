@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,700;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -6,80 +6,90 @@
   --color-brand-red-deep: #A4111F;
   --color-brand-grey: #808285;
   --color-brand-charcoal: #414143;
-  --color-brand-ink: #18181a;
-  --color-brand-black: #000000;
-  --color-brand-white: #FFFFFF;
-  --color-brand-bone: #f4f4f5;
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-ink: #121213;
+  --font-sans: "Roboto Flex", "Roboto", ui-sans-serif, system-ui, sans-serif;
 }
 
-/* ───────────── Light theme (Starlight default) ─────────────────────────── */
+/* ───────────── Light theme — Crisp Studio Neutral + Panther Red ─────────── */
 :root {
-  --sl-font: "Roboto", ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: ui-monospace, "JetBrains Mono", "Fira Code", monospace;
+  --sl-font: "Roboto Flex", "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Accent — Panther Red */
   --sl-color-accent-low: #fde7ea;
   --sl-color-accent: #CD2030;
   --sl-color-accent-high: #7f111c;
 
-  /* Surfaces */
-  --sl-color-white: #0a0a0b;
-  --sl-color-gray-1: #18181a;
-  --sl-color-gray-2: #2a2a2c;
-  --sl-color-gray-3: #414143;
-  --sl-color-gray-4: #6b6b6e;
-  --sl-color-gray-5: #a4a4a7;
-  --sl-color-gray-6: #d8d8da;
-  --sl-color-gray-7: #f1f1f2;
-  --sl-color-black: #ffffff;
+  --sl-color-white: #18181a;
+  --sl-color-gray-1: #232326;
+  --sl-color-gray-2: #3a3a3f;
+  --sl-color-gray-3: #4a4a4f;
+  --sl-color-gray-4: #707276;
+  --sl-color-gray-5: #a4a4ab;
+  --sl-color-gray-6: #e7e7ec;
+  --sl-color-gray-7: #ffffff;
+  --sl-color-black: #f4f4f6;
 
-  --sl-color-bg: #ffffff;
-  --sl-color-bg-nav: #ffffff;
-  --sl-color-bg-sidebar: #fafafa;
-  --sl-color-bg-inline-code: #f4f4f5;
+  --sl-color-bg: #f4f4f6;
+  --sl-color-bg-nav: #ececf0;
+  --sl-color-bg-sidebar: #ececf0;
+  --sl-color-bg-inline-code: #e7e7ec;
   --sl-color-bg-accent: #CD2030;
-  --sl-color-text: #1a1a1c;
+  --sl-color-text: #18181a;
   --sl-color-text-accent: #CD2030;
   --sl-color-text-invert: #ffffff;
-  --sl-color-hairline: rgba(0, 0, 0, 0.08);
-  --sl-color-hairline-light: rgba(0, 0, 0, 0.04);
-  --sl-color-hairline-shade: rgba(0, 0, 0, 0.12);
+  --sl-color-hairline: transparent;
+  --sl-color-hairline-light: transparent;
+  --sl-color-hairline-shade: rgba(24, 24, 26, 0.06);
 
-  --sl-shadow-md: 0 8px 28px -20px rgba(0, 0, 0, 0.18);
-  --sl-shadow-lg: 0 18px 48px -30px rgba(0, 0, 0, 0.22);
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: 0 12px 32px -12px rgba(0, 0, 0, 0.16);
+
+  --doc-surface-card: #ffffff;
+  --doc-surface-high: #e7e7ec;
+  --doc-pill-bg: #fde7ea;
+  --doc-pill-fg: #7f111c;
 }
 
-/* ───────────── Dark theme ──────────────────────────────────────────────── */
+/* ───────────── Dark theme — Charcoal Graphite + Panther Red ────────────── */
 :root[data-theme='dark'] {
-  --sl-color-accent-low: #3a070d;
-  --sl-color-accent: #ff5d6d;
-  --sl-color-accent-high: #ffd0d5;
+  --sl-color-accent-low: #5c0e17;
+  --sl-color-accent: #ff898e;
+  --sl-color-accent-high: #ffdad9;
 
-  --sl-color-white: #ffffff;
-  --sl-color-gray-1: #f1f1f2;
-  --sl-color-gray-2: #d8d8da;
-  --sl-color-gray-3: #a4a4a7;
-  --sl-color-gray-4: #6b6b6e;
+  --sl-color-white: #f2f2f5;
+  --sl-color-gray-1: #e4e4e8;
+  --sl-color-gray-2: #c8c9ce;
+  --sl-color-gray-3: #b4b5ba;
+  --sl-color-gray-4: #808285;
   --sl-color-gray-5: #414143;
-  --sl-color-gray-6: #2a2a2c;
-  --sl-color-gray-7: #18181a;
-  --sl-color-black: #0a0a0b;
+  --sl-color-gray-6: #262629;
+  --sl-color-gray-7: #1c1c1e;
+  --sl-color-black: #121213;
 
-  --sl-color-bg: #0f0f10;
-  --sl-color-bg-nav: #18181a;
-  --sl-color-bg-sidebar: #131315;
-  --sl-color-bg-inline-code: #25252a;
+  --sl-color-bg: #121213;
+  --sl-color-bg-nav: #161618;
+  --sl-color-bg-sidebar: #161618;
+  --sl-color-bg-inline-code: #262629;
   --sl-color-bg-accent: #CD2030;
-  --sl-color-text: #ededee;
-  --sl-color-text-accent: #ff5d6d;
-  --sl-color-text-invert: #0f0f10;
-  --sl-color-hairline: rgba(255, 255, 255, 0.08);
-  --sl-color-hairline-light: rgba(255, 255, 255, 0.04);
-  --sl-color-hairline-shade: rgba(255, 255, 255, 0.14);
+  --sl-color-text: #f2f2f5;
+  --sl-color-text-accent: #ff898e;
+  --sl-color-text-invert: #ffffff;
+  --sl-color-hairline: transparent;
+  --sl-color-hairline-light: transparent;
+  --sl-color-hairline-shade: rgba(255, 255, 255, 0.06);
+
+  --sl-shadow-sm: none;
+  --sl-shadow-md: none;
+  --sl-shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+
+  --doc-surface-card: #1c1c1e;
+  --doc-surface-high: #262629;
+  --doc-pill-bg: #5c0e17;
+  --doc-pill-fg: #ffdad9;
 }
 
-/* ───────────── Body / global look ─────────────────────────────────────── */
+/* ───────────── Base & Selection ────────────────────────────────────────── */
 html {
   scroll-behavior: smooth;
 }
@@ -95,196 +105,264 @@ body {
   color: #ffffff;
 }
 
-/* ── Isogrid background flair (for hero / feature blocks) ──────────────── */
-.flair-iso {
-  -webkit-mask-image: url('/iso.svg');
-          mask-image: url('/iso.svg');
-  -webkit-mask-repeat: repeat;
-          mask-repeat: repeat;
-  -webkit-mask-size: 104px 90px;
-          mask-size: 104px 90px;
-  background-color: rgba(65, 65, 67, 0.14);
-  pointer-events: none;
+/* ───────────── Borderless Header & Sidebar ─────────────────────────────── */
+header.header {
+  border-bottom: 0 !important;
+  background-color: var(--sl-color-bg-nav) !important;
 }
 
-.flair-iso--dim {
-  background-color: rgba(255, 255, 255, 0.10);
+.sidebar-pane {
+  border-inline-end: 0 !important;
+  background-color: var(--sl-color-bg-sidebar) !important;
 }
 
-.flair-iso--light {
-  background-color: rgba(0, 0, 0, 0.06);
+.right-sidebar {
+  border-inline-start: 0 !important;
 }
 
-/* ───────────── Header ─────────────────────────────────────────────────── */
 .site-title {
+  font-family: "Roboto", var(--sl-font);
   font-weight: 900;
   font-style: italic;
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: -0.01em;
   color: var(--sl-color-text);
 }
 
-/* ───────────── Headings (per design system) ──────────────────────────── */
-.sl-markdown-content h1,
-.sl-markdown-content h2,
-.sl-markdown-content h3,
-.sl-markdown-content h4 {
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.01em;
+/* Centered pill search bar & clean shortcut hint */
+@media (min-width: 50rem) {
+  header.header > .header {
+    grid-template-columns: minmax(auto, 1fr) minmax(14rem, 24rem) minmax(auto, 1fr) !important;
+  }
+
+  header.header > .header > .title-wrapper {
+    justify-self: start;
+  }
+
+  header.header > .header > :nth-child(2) {
+    justify-content: center;
+    width: 100%;
+  }
+
+  header.header > .header > .right-group {
+    justify-self: end;
+  }
 }
 
-.sl-markdown-content h1 {
-  letter-spacing: -0.015em;
+site-search button[data-open-modal] {
+  border: 0 !important;
+  border-radius: 999px !important;
+  background-color: var(--doc-surface-card) !important;
+  max-width: 100% !important;
+}
+
+@media (max-width: 49.999rem) {
+  site-search button[data-open-modal] {
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+    padding: 0 !important;
+    justify-content: center !important;
+  }
+
+  starlight-menu-button button {
+    border: 0 !important;
+    box-shadow: none !important;
+    background-color: var(--doc-surface-card) !important;
+    width: 2.25rem !important;
+    height: 2.25rem !important;
+  }
+
+  mobile-starlight-toc summary button,
+  .mobile-preferences summary {
+    border: 0 !important;
+    background-color: var(--doc-surface-card) !important;
+    border-radius: 999px !important;
+  }
+}
+
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    padding-inline: 0.95rem 1.05rem !important;
+  }
+}
+
+site-search button[data-open-modal] kbd {
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: var(--sl-color-gray-4) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500;
+}
+
+/* ───────────── Pill Sidebar Navigation (M3 Expressive) ─────────────────── */
+nav.sidebar a {
+  border-radius: 999px !important;
+  padding-block: 0.45rem !important;
+  padding-inline: 0.85rem !important;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+nav.sidebar a:hover:not([aria-current='page']) {
+  background-color: var(--doc-surface-high) !important;
+}
+
+nav.sidebar a[aria-current='page'] {
+  background-color: var(--doc-pill-bg) !important;
+  color: var(--doc-pill-fg) !important;
+  border-left: 0 !important;
+  font-weight: 600 !important;
+}
+
+/* Clean, scannable group labels (no italic shout in dense module lists) */
+nav.sidebar summary,
+nav.sidebar .group-label > span {
+  font-weight: 700;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.72rem;
+  color: var(--sl-color-gray-4);
+}
+
+/* ───────────── Headings — Bold Brand H1, Scannable Body Headings ───────── */
+.sl-markdown-content h1,
+.content-panel h1 {
+  font-family: "Roboto", var(--sl-font);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .sl-markdown-content h2 {
-  text-transform: uppercase;
-  margin-top: 2.4em;
+  font-family: "Roboto", var(--sl-font);
+  font-weight: 800;
+  font-style: normal;
+  letter-spacing: -0.015em;
+  margin-top: 2.2em;
 }
 
-/* ───────────── Sidebar polish ─────────────────────────────────────────── */
-nav.sidebar a[aria-current='page'] {
-  background-color: var(--sl-color-accent-low) !important;
-  color: var(--sl-color-accent-high) !important;
-  border-left: 3px solid var(--color-brand-red);
-  padding-left: calc(var(--sl-sidebar-item-padding-inline, 0.5rem) - 3px);
+.sl-markdown-content h3,
+.sl-markdown-content h4 {
   font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-:root[data-theme='dark'] nav.sidebar a[aria-current='page'] {
-  background-color: rgba(205, 32, 48, 0.12) !important;
-  color: #ffd0d5 !important;
-}
-
-/* Group labels uppercase italic for the brand feel */
-nav.sidebar summary,
-nav.sidebar .group-label > span {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-size: 0.78rem;
-}
-
-/* ───────────── Links (in content) ─────────────────────────────────────── */
+/* ───────────── Links ───────────────────────────────────────────────────── */
 .sl-markdown-content a:not(.not-content *) {
   color: var(--sl-color-text-accent);
   text-decoration: underline;
-  text-decoration-color: rgba(205, 32, 48, 0.4);
+  text-decoration-color: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent);
   text-underline-offset: 3px;
   transition: text-decoration-color 0.15s ease;
 }
 
 .sl-markdown-content a:hover:not(.not-content *) {
-  text-decoration-color: var(--color-brand-red);
+  text-decoration-color: var(--sl-color-text-accent);
 }
 
-/* ───────────── Inline code + code blocks ─────────────────────────────── */
+/* ───────────── Inline code, Details, & Asides (Borderless Tonal) ───────── */
 .sl-markdown-content :not(pre) > code:not(.not-content *) {
   background-color: var(--sl-color-bg-inline-code);
-  border: 1px solid var(--sl-color-hairline);
-  border-radius: 0.35rem;
-  padding: 0.1em 0.35em;
-  font-size: 0.92em;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 0.15em 0.45em;
+  font-size: 0.9em;
 }
 
-/* ───────────── Asides (note / tip / caution / danger) ─────────────────── */
+.sl-markdown-content details {
+  border: 0 !important;
+  border-radius: 20px !important;
+  background-color: var(--doc-surface-card) !important;
+  padding: 1rem 1.25rem !important;
+}
+
+.sl-markdown-content details > summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
 .starlight-aside {
-  border-left-width: 4px !important;
-  border-radius: 0.5rem;
-  background-color: var(--sl-color-gray-7);
-}
-
-:root[data-theme='dark'] .starlight-aside {
-  background-color: rgba(255, 255, 255, 0.025);
+  border: 0 !important;
+  border-radius: 20px !important;
+  padding: 1.15rem 1.35rem !important;
+  background-color: var(--doc-surface-card) !important;
 }
 
 .starlight-aside--tip {
-  border-color: var(--color-brand-red) !important;
+  background-color: var(--doc-pill-bg) !important;
+  color: var(--doc-pill-fg) !important;
 }
 
-.starlight-aside--tip .starlight-aside__title {
-  color: var(--color-brand-red) !important;
+.starlight-aside--tip .starlight-aside__title,
+.starlight-aside--tip a {
+  color: var(--doc-pill-fg) !important;
 }
 
-/* ───────────── Hero (splash template) ─────────────────────────────────── */
+.starlight-aside--note {
+  background-color: var(--doc-surface-card) !important;
+}
+
+/* ───────────── Hero, Cards & Pagination (Borderless Tonal) ─────────────── */
 .hero h1 {
+  font-family: "Roboto", var(--sl-font);
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.02em;
-  line-height: 0.95;
-  color: var(--sl-color-text);
-}
-
-.hero h1 .accent,
-.hero h1 em {
-  color: var(--color-brand-red);
-  font-style: italic;
-}
-
-.hero .tagline {
-  color: var(--sl-color-gray-3);
-  font-weight: 300;
+  line-height: 0.96;
 }
 
 .hero .actions a[data-variant='primary'] {
   background-color: var(--color-brand-red) !important;
-  border-color: var(--color-brand-red) !important;
+  border: 0 !important;
   color: #ffffff !important;
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font-weight: 600;
   border-radius: 9999px;
 }
 
 .hero .actions a[data-variant='primary']:hover {
   background-color: var(--color-brand-red-deep) !important;
-  border-color: var(--color-brand-red-deep) !important;
 }
 
 .hero .actions a[data-variant='minimal'],
 .hero .actions a[data-variant='secondary'] {
-  font-weight: 900;
-  font-style: italic;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  border: 0 !important;
+  background-color: var(--doc-pill-bg) !important;
+  color: var(--doc-pill-fg) !important;
+  font-weight: 600;
   border-radius: 9999px;
 }
 
-/* Hero image: scale logo nicely */
-.hero img {
-  max-height: 18rem;
-}
-
-/* ───────────── CardGrid / Cards on splash pages ──────────────────────── */
 .card {
-  border-radius: 1rem !important;
-  border: 1px solid var(--sl-color-hairline);
-  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+  border: 0 !important;
+  border-radius: 20px !important;
+  background-color: var(--doc-surface-card) !important;
+  box-shadow: none !important;
+  transition: background-color 0.18s ease, transform 0.2s ease;
 }
 
 .card:hover {
-  border-color: var(--color-brand-red);
+  background-color: var(--doc-surface-high) !important;
   transform: translateY(-2px);
-  box-shadow: var(--sl-shadow-md);
 }
 
-/* ───────────── Pagination footer ─────────────────────────────────────── */
 .pagination-links a {
-  border-color: var(--sl-color-hairline) !important;
-  border-radius: 0.75rem !important;
-  transition: border-color 0.18s ease;
+  border: 0 !important;
+  border-radius: 20px !important;
+  background-color: var(--doc-surface-card) !important;
+  box-shadow: none !important;
+  transition: background-color 0.15s ease;
 }
 
 .pagination-links a:hover {
-  border-color: var(--color-brand-red) !important;
+  background-color: var(--doc-surface-high) !important;
 }
 
-/* ───────────── ToC accent ─────────────────────────────────────────────── */
+/* ───────────── ToC Active Accent ───────────────────────────────────────── */
 starlight-toc nav a[aria-current='true'] {
-  color: var(--color-brand-red) !important;
+  color: var(--sl-color-text-accent) !important;
   font-weight: 700;
   border-color: var(--color-brand-red) !important;
 }

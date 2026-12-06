@@ -1,9 +1,21 @@
 import { createTheme } from '@frc2064/ui/theme';
 
 /**
- * One store for the whole site. The key must stay identical to the one
- * passed to `prepaint` in BaseLayout — if they drift, the inline script
- * paints the stale theme and the store corrects it after hydration, which
- * is the exact flash the script exists to prevent.
+ * Shared site theme store. Defaults to Light mode for first-time public
+ * visitors (matching the prepaint script in BaseLayout.astro) while respecting
+ * any explicit dark/light toggle saved in localStorage.
  */
 export const theme = createTheme({ key: 'site_theme' });
+
+if (typeof document !== 'undefined') {
+  let stored: string | null = null;
+  try {
+    stored = localStorage.getItem('site_theme');
+  } catch {
+    // Ignore private-mode storage errors
+  }
+  if (stored !== 'dark' && stored !== 'light') {
+    theme.preference = 'light';
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+}

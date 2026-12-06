@@ -5,7 +5,7 @@ image: "/brand/wordmark.png"
 endDate: 2026-08-06
 summary: "Join the Panther Project for a Summer Camp discovering the Engineering Design Process."
 location: "Pomperaug High School"
-signupUrl: "hhttps://docs.google.com/forms/d/e/1FAIpQLSfiyNGWaMS4lSMUwHNTbGs5DZIo2ijGzyMe01h0hKUNEKrATA/viewform"
+signupUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfiyNGWaMS4lSMUwHNTbGs5DZIo2ijGzyMe01h0hKUNEKrATA/viewform"
 category: "camp"
 featured: true
 order: 1

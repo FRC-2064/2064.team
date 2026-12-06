@@ -12,22 +12,24 @@ interface Props {
 
 const {
   title = SITE_TITLE,
-  description = 'Official website for FRC Team 2064, The Panther Project'
+  description = 'Official website for FRC Team 2064, The Panther Project — Pomperaug High School robotics in Southbury & Middlebury, CT.'
 } = Astro.props;
 
 const docsUrl = getDocsUrl(import.meta.env.DEV);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#F4F4F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121213" media="(prefers-color-scheme: dark)" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,300..900&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,700;1,900&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -35,13 +37,13 @@ const docsUrl = getDocsUrl(import.meta.env.DEV);
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <script is:inline>
-      try{var t=localStorage.getItem('site_theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}
+      try{var t=localStorage.getItem('site_theme');document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');}catch(e){document.documentElement.setAttribute('data-theme','light');}
     </script>
   </head>
-  <body class="min-h-screen text-on-surface antialiased">
+  <body class="flex min-h-screen flex-col text-on-surface antialiased">
     <AppHeader pathname={Astro.url.pathname} docsUrl={docsUrl} client:load />
     <SiteNotice client:load />
-    <main>
+    <main class="flex-1">
       <slot />
     </main>
     <SiteFooter />

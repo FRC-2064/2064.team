@@ -10,63 +10,90 @@ const events = (await getCollection('events')).sort((a, b) => {
   return orderA - orderB || a.data.date.getTime() - b.data.date.getTime();
 });
 
-const now = new Date();
-const upcoming = events.filter((e) => (e.data.endDate ?? e.data.date) >= now);
-const past = events.filter((e) => (e.data.endDate ?? e.data.date) < now);
+const todayStart = new Date();
+todayStart.setUTCHours(0, 0, 0, 0);
+
+const upcomingEvents = events.filter((e) => (e.data.endDate ?? e.data.date) >= todayStart);
+const pastEvents = events
+  .filter((e) => (e.data.endDate ?? e.data.date) < todayStart)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
 
-<BaseLayout title="Events | 2064 | The Panther Project">
-  <section class="relative isolate overflow-hidden bg-brand-ink text-white">
-    <div class="relative mx-auto flex max-w-7xl flex-col gap-6 px-4 py-20 sm:px-6 lg:flex-row lg:items-end lg:justify-between lg:px-8">
-      <div class="max-w-3xl">
-        <p class="t-eyebrow inline-flex items-center gap-3 text-brand-red">
-          <span class="brand-rule"></span>
-          Page Eyebrow
+<BaseLayout
+  title="Events | 2064 | The Panther Project"
+  description="Summer STEM camps, district competitions, and team schedule for FRC Team 2064."
+>
+  <section class="mx-auto max-w-7xl px-4 pt-3 pb-10 sm:px-6 lg:px-8">
+    <div class="brand-hero-band p-7 sm:p-11">
+      <div class="flair-iso flair-iso-on-dark" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-2xl">
+        <h1 class="brand-display text-5xl text-white sm:text-6xl lg:text-7xl">
+          Team <span style="color: var(--color-brand-red)">Events</span>
+        </h1>
+        <p class="type-body-lg mt-4 max-w-xl" style="color: #C8C9CE">
+          Weekly meetings, New England district competitions, summer STEM camps, and community
+          outreach across Southbury and Middlebury.
         </p>
-        <h1 class="t-h1 mt-4 text-6xl text-white sm:text-7xl">Events</h1>
-        <p class="t-subtitle mt-6 max-w-2xl text-lg text-white/65">
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-        </p>
-      </div>
-      <div class="flex gap-8 text-sm">
-        <div>
-          <p class="t-eyebrow text-white/45">Upcoming</p>
-          <p class="t-h2 mt-2 text-3xl text-brand-red">{upcoming.length}</p>
-        </div>
-        <div>
-          <p class="t-eyebrow text-white/45">Past</p>
-          <p class="t-h2 mt-2 text-3xl text-white/70">{past.length}</p>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="bg-surface py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="mb-10">
-        <p class="t-eyebrow text-primary">Section Eyebrow</p>
-        <h2 class="t-h2 mt-2 text-2xl text-on-surface sm:text-3xl">Section Heading</h2>
+  <section class="mx-auto max-w-7xl space-y-14 px-4 pb-16 sm:px-6 lg:px-8">
+    {upcomingEvents.length > 0 && (
+      <div>
+        <h2 class="brand-heading mb-6 text-3xl" style="color: var(--color-on-surface)">
+          Upcoming programs
+        </h2>
+
+        {upcomingEvents.length === 1 ? (
+          <EventCard event={upcomingEvents[0]} layout="horizontal" />
+        ) : (
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {upcomingEvents.map((event) => <EventCard event={event} />)}
+          </div>
+        )}
       </div>
-      <div class="card-elevated overflow-hidden rounded-2xl border border-outline-variant">
+    )}
+
+    <div>
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h2 class="brand-heading text-3xl" style="color: var(--color-on-surface)">
+          Team 2064 calendar
+        </h2>
+        <a
+          class="btn btn-tonal btn-sm no-underline"
+          href={GOOGLE_CALENDAR_EMBED_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Open in Google Calendar ↗
+        </a>
+      </div>
+
+      <div class="brand-card p-3 sm:p-4">
         <iframe
           title="Team 2064 Google Calendar"
           src={GOOGLE_CALENDAR_EMBED_URL}
-          class="h-[42rem] w-full"
+          class="calendar-frame h-[40rem] w-full"
           loading="lazy"
         ></iframe>
       </div>
-
-      {events.length > 0 && (
-        <div class="mt-16">
-          <div class="mb-8">
-            <p class="t-eyebrow text-primary">Section Eyebrow</p>
-            <h2 class="t-h2 mt-2 text-2xl text-on-surface sm:text-3xl">Section Heading</h2>
-          </div>
-          <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {events.map((event) => <EventCard event={event} />)}
-          </div>
-        </div>
-      )}
     </div>
+
+    {pastEvents.length > 0 && (
+      <div>
+        <h2 class="brand-heading mb-6 text-2xl" style="color: var(--color-on-surface-variant)">
+          Past programs
+        </h2>
+
+        {pastEvents.length === 1 ? (
+          <EventCard event={pastEvents[0]} layout="horizontal" />
+        ) : (
+          <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {pastEvents.map((event) => <EventCard event={event} />)}
+          </div>
+        )}
+      </div>
+    )}
   </section>
 </BaseLayout>
