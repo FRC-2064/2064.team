@@ -1,49 +1,34 @@
-# Starlight Starter Kit: Basics
+# Team 2064 docs
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+We use [docs.2064.team](https://docs.2064.team) for everything from getting started with CAD to figuring out what needs to go in the trailer for competition.
 
-```
-bun create astro@latest -- --template starlight
-```
+If you're changing an existing lesson, look in [src/content/docs](src/content/docs). The easiest way to find the file is to look at the URL. For example, the packing list at `/competition/packing/` is [competition/packing.mdx](src/content/docs/competition/packing.mdx).
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Adding a lesson
 
-## 🚀 Project Structure
+Say we wanted to add a page on unpacking the trailer. We'd make a file called `src/content/docs/competition/unpacking.mdx` and start with something like this.
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
+```mdx
+---
+title: Unpacking the trailer
+---
 
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
+Before the first cart comes off the trailer, figure out where our pit is.
 ```
 
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
+At this point you can go to `/competition/unpacking/`, but you'd have to know the link to get there. We set the order of the lessons ourselves in [astro.config.mjs](astro.config.mjs). Find the Pit Crew section in `sidebar` and put the new page after the packing list.
 
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
+```js
+{ slug: 'competition/packing' },
+{ slug: 'competition/unpacking' },
+```
 
-Static assets, like favicons, can be placed in the `public/` directory.
+Keep the capitalization the same as the filename. Our [content loader](src/content.config.ts) drops the extension and keeps the rest of the path, so `frc/FIRST` and `frc/first` are different.
 
-## 🧞 Commands
+For a page with just text and images you can use `.md`. Use `.mdx` if you need to import components. [The FIRST lesson](src/content/docs/frc/FIRST.mdx) has an example of a quiz. You can link to images in [src/assets](src/assets) with a relative path or put files that need a fixed URL in [public](public).
 
-All commands are run from the root of the project, from a terminal:
+## Checking your changes
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `bun install`             | Installs dependencies                            |
-| `bun dev`             | Starts local dev server at `localhost:4321`      |
-| `bun build`           | Build your production site to `./dist/`          |
-| `bun preview`         | Preview your build locally, before deploying     |
-| `bun astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `bun astro -- --help` | Get help using the Astro CLI                     |
+Follow the [setup instructions](../README.md) to run both sites. To run just the docs from this folder, use `bun run dev -- --port 4322`. Open <http://localhost:4322> and try getting to your lesson from the sidebar. Check any images, links and quiz questions while you're there.
 
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+Run `bun run astro check` and `bun run build` from this folder to check and build the docs.

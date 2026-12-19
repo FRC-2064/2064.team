@@ -1,42 +1,30 @@
-# 2064.team Website & Docs
+# 2064.team
 
-Astro monorepo for the Team 2064 public website and Starlight documentation site.
+We have two websites for FRC Team 2064, The Panther Project. If you wanted to see what our robot looked like in 2026, you could go to [2064.team](https://2064.team). If you wanted to learn how to make a part for it, you'd go to [docs.2064.team](https://docs.2064.team).
 
-## Workspaces
+Both sites use Astro. Which folder you work in depends on what you're adding.
 
-- `main-site`: public site for `2064 | The Panther Project`
-- `docs-site`: Starlight docs site for `docs.2064.team`
+- [main-site](main-site/README.md) has our robots, events, sponsors and information about the team.
+- [docs-site](docs-site/README.md) has the lessons, quizzes and other resources we use to teach new members. We use Starlight for this one.
 
-## Commands
+## Running both sites
 
-Use Bun consistently:
+Install Bun and Node.js 22.12 or newer. From the root of this repo, run
 
-```bash
+```sh
 bun install
 bun run dev
+```
+
+Open [the main site](http://localhost:4321) or [the docs](http://localhost:4322). The link to the docs on the main site points to port 4322 while you're working locally, so it's handy to have both running.
+
+Before you push, run these from the same directory to check and build both sites.
+
+```sh
 bun run check
 bun run build
 ```
 
-The root `bun run dev` command starts both apps:
-
-- Main site: <http://localhost:4321>
-- Docs site: <http://localhost:4322>
-
-## Content Editing
-
-Robots and events are powered by Astro Content Collections.
-
-- Add robots in `main-site/src/content/robots/`
-- Add events in `main-site/src/content/events/`
-
-Each new entry can be a Markdown or MDX file with frontmatter matching `main-site/src/content.config.ts`.
-
 ## Deployment
 
-Deploy the repo as two Vercel projects:
-
-- Main project root directory: `main-site`
-- Docs project root directory: `docs-site`
-
-No root-level Vercel rewrite is required for the baseline.
+We use two Vercel projects for this repo. Set the root directory to `main-site` for `2064.team` and `docs-site` for `docs.2064.team`. Each project builds its own site, so there's no need to set up a rewrite at the root of the repo.
