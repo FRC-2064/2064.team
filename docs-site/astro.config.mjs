@@ -4,6 +4,7 @@ import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import starlightQuiz from 'starlight-quiz';
+import { checkInternalLinksIntegration } from './scripts/check-internal-links.mjs';
 
 const sidebar = [
   { label: 'Home', link: '/' },
@@ -293,7 +294,8 @@ export default defineConfig({
         }
       ],
       sidebar
-    })
+    }),
+    checkInternalLinksIntegration()
   ],
 
   vite: {
