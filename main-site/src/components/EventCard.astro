@@ -3,11 +3,12 @@ import type { CollectionEntry } from 'astro:content';
 
 interface Props {
   event: CollectionEntry<'events'>;
+  isUpcoming: boolean;
   layout?: 'horizontal' | 'card';
   class?: string;
 }
 
-const { event, layout = 'card', class: className = '' } = Astro.props;
+const { event, isUpcoming, layout = 'card', class: className = '' } = Astro.props;
 const { title, date, endDate, summary, location, signupUrl, category } = event.data;
 
 const monthFormatter = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
@@ -23,10 +24,6 @@ const fullFormatter = new Intl.DateTimeFormat('en-US', {
 const fullLabel = endDate
   ? `${fullFormatter.format(date)} – ${fullFormatter.format(endDate)}`
   : fullFormatter.format(date);
-
-const todayStart = new Date();
-todayStart.setUTCHours(0, 0, 0, 0);
-const isUpcoming = (endDate ?? date) >= todayStart;
 
 const categoryLabels: Record<string, string> = {
   camp: 'Camp',

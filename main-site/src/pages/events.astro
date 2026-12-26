@@ -1,22 +1,12 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPrograms } from '../lib/programs';
 import EventCard from '../components/EventCard.astro';
 import { GOOGLE_CALENDAR_EMBED_URL } from '../data/site';
 
-const events = (await getCollection('events')).sort((a, b) => {
-  const orderA = a.data.order ?? Number.MAX_SAFE_INTEGER;
-  const orderB = b.data.order ?? Number.MAX_SAFE_INTEGER;
-  return orderA - orderB || a.data.date.getTime() - b.data.date.getTime();
-});
+export const prerender = false;
 
-const todayStart = new Date();
-todayStart.setUTCHours(0, 0, 0, 0);
-
-const upcomingEvents = events.filter((e) => (e.data.endDate ?? e.data.date) >= todayStart);
-const pastEvents = events
-  .filter((e) => (e.data.endDate ?? e.data.date) < todayStart)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const { upcomingEvents, pastEvents } = await getPrograms();
 ---
 
 <BaseLayout
@@ -46,10 +36,10 @@ const pastEvents = events
         </h2>
 
         {upcomingEvents.length === 1 ? (
-          <EventCard event={upcomingEvents[0]} layout="horizontal" />
+          <EventCard isUpcoming event={upcomingEvents[0]} layout="horizontal" />
         ) : (
           <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {upcomingEvents.map((event) => <EventCard event={event} />)}
+            {upcomingEvents.map((event) => <EventCard isUpcoming event={event} />)}
           </div>
         )}
       </div>
@@ -87,10 +77,10 @@ const pastEvents = events
         </h2>
 
         {pastEvents.length === 1 ? (
-          <EventCard event={pastEvents[0]} layout="horizontal" />
+          <EventCard isUpcoming={false} event={pastEvents[0]} layout="horizontal" />
         ) : (
           <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {pastEvents.map((event) => <EventCard event={event} />)}
+            {pastEvents.map((event) => <EventCard isUpcoming={false} event={event} />)}
           </div>
         )}
       </div>
