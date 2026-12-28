@@ -1,6 +1,67 @@
 ---
-title: "3.3.4 - Budgeting & POs"
+title: "3.3.4 - Budgeting & Purchasing in Cacao"
+description: "How Team 2064 submits part requests, gets mentor approval, and tracks receipts and budgets in Cacao."
 ---
 
-Add preferred way to track orders...
+import { LinkButton } from '@astrojs/starlight/components';
 
+> **Objective:** Submit accurate purchase requests in **Cacao**, understand the single-mentor approval policy, and upload receipts cleanly so Team 2064's budget and grant reporting stay accurate all season.
+
+Team 2064 manages all live purchasing, reimbursements, sponsors, and grant budgets in **Cacao** (`finance.2064.team`). **Cacao completely replaces our old Google Docs Purchase Orders and Kanban purchasing boards.**
+
+<LinkButton
+  href="https://finance.2064.team"
+  variant="primary"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Open Cacao (finance.2064.team)
+</LinkButton>
+
+---
+
+## 1. Core Purchasing Rules
+
+* **No Unapproved Purchases:** Never buy robot parts, raw materials, or event supplies expecting team payment or reimbursement until the request is **approved in Cacao**.
+* **One Mentor Approval Required:** Every purchase request requires **one mentor (admin) approval** in Cacao before ordering. Student members can submit requests and check order status, while mentors review budget fit and approve or reject requests.
+* **Check Shop Inventory First:** Before requesting a new order, check our Packouts, hardware bins, and stock rack so we don't pay rush shipping for parts already in the closet.
+* **Consolidate Vendor Carts:** Group parts from the same vendor (REV, WCP, AndyMark, McMaster-Carr, DigiKey) together whenever possible to save shipping costs.
+
+---
+
+## 2. How to Submit a Purchase Request in Cacao
+
+1. **Sign in to Cacao** at [finance.2064.team](https://finance.2064.team).
+2. **Create a New Expense / Purchase Request** (starts in `Pending Approval` status).
+3. **Include Complete Details:**
+   * **Clear title & subsystem/project:** e.g., *"Intake — 2" compliant wheels & hex hubs"* or *"Competition — Spare Anderson connectors"*.
+   * **Vendor & exact product links/SKUs:** Paste direct URLs and quantities so the mentor ordering doesn't have to guess pitch, bore, or voltage.
+   * **Accurate cost estimate:** Include estimated shipping and tax (note whether tax-exempt purchasing applies).
+   * **Needed-by date & urgency:** Tell us if a build milestone depends on delivery timing.
+   * **Account / Grant link (if applicable):** Mentors will assign the proper team account or grant line item during review.
+4. **Wait for Mentor Approval:** A mentor reviews the request and marks it `Approved` (or leaves a comment if adjustments are needed).
+
+---
+
+## 3. Ordering, Delivery & Receipts
+
+1. **Purchasing:** Once `Approved`, the designated mentor (or authorized buyer) places the order and moves the item to `Purchased` with tracking details.
+2. **Receiving in the Shop:** When a box arrives, check every item against the Cacao request, deliver parts to the right project bin, and flag any missing or damaged items right away.
+3. **Receipts & Reimbursements:**
+   * Upload the itemized receipt/invoice PDF or photo directly to the Cacao expense entry (never email loose screenshots without attaching them in Cacao).
+   * If a mentor or family paid out of pocket for an **approved** purchase, upload the receipt in Cacao so a mentor/admin can record the reimbursement cleanly.
+
+---
+
+## 4. What Stays in Google Drive vs. Cacao
+
+| Record Type | Where It Lives |
+| :--- | :--- |
+| Live purchase requests, approvals, order status, receipts, reimbursements | **Cacao** (`finance.2064.team`) |
+| Live sponsor commitments, donations, and grant budgets | **Cacao** (`finance.2064.team`) |
+| Engineering BOMs (part specs, CAD quantities, weights) | **Main Drive** → `Engineering and Robot Design` → Season Robot Folder |
+| Supporting W-9s, grant narratives, sponsor decks, historical records | **Google Drive** (linked back to Cacao entries as needed) |
+
+:::tip[Good Engineering Saves Money]
+A clear CAD model and BOM in Onshape and Drive prevents duplicate orders, wrong shaft sizes, and overnight shipping fees.
+:::

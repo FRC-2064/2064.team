@@ -1,5 +1,52 @@
 ---
 title: "1.4.2 - Fasteners"
+description: "Standardized bolts, nuts, washers, and rivets used on Team 2064 FRC robots."
 ---
 
-Discuss standardization of the hardware Team 2064 uses.
+> **Objective:** Identify Team 2064's standard FRC hardware sizes, select the right fastener for structural vs. electronics joints, and tighten hardware without stripping threads or crushing tubing.
+
+Standardizing hardware means our pit crew only needs a handful of wrenches to fix almost anything on the robot in an 8-minute turnaround.
+
+---
+
+## 1. Team 2064 Standard Bolt Sizes
+
+In FRC, imperial fasteners are named by **diameter – threads per inch × length** (for example, `#10-32 × 1.5"`).
+
+| Size | Where We Use It | Common Hex / Wrench Sizes | Clearance Drill |
+| :--- | :--- | :--- | :--- |
+| **`#10-32`** *(Team 2064 primary)* | Gussets, brackets, gearbox mounts, `1x1` and `1x2` extrusion joints | Socket head: `5/32"` hex key; Button head: `1/8"` hex key; Nut: `3/8"` wrench | `0.201"` (`#7` or `13/64"`) |
+| **`1/4-20`** | Heavy structural mounts, bumper brackets, drivetrain corners | Socket head: `3/16"` hex key; Nut: `7/16"` wrench | `17/64"` |
+| **`#8-32` / `M3` / `M4`** | Sensors, Limelight mounts, electronics boards, lightweight 3D prints | `#8-32` SHCS: `9/64"` hex; `M3`: `2.5 mm`; `M4`: `3 mm` | Match specific spec |
+
+:::tip[Stick to `#10-32` by Default]
+Unless a COTS component or bumper rule requires `1/4-20` or metric hardware, default to **`#10-32`**. Fewer bolt sizes means fewer stripped heads and faster pit repairs.
+:::
+
+---
+
+## 2. Head Styles, Nuts & Rivets
+
+### Screw Head Types
+* **Socket Head Cap Screw (SHCS):** Tall cylindrical head with a deep hex socket. Strongest and least likely to strip—our default wherever clearance allows.
+* **Button Head Cap Screw (BHCS):** Low-profile rounded head for tight clearances (near belts, chains, or wheels). Uses a smaller hex key, so apply careful torque.
+* **Countersunk / Flat Head:** Sits flush with a chamfered hole. Only use when a flush surface is strictly required.
+
+### Preventing Bolts from Vibrating Loose
+FRC robots take massive impacts. Plain hex nuts vibrate off within one match.
+* **Nylock Nuts (Nylon-Insert Lock Nuts):** Our standard nut for through-bolts. Tighten until **at least 2–3 full threads extend past the nylon ring** (`~1/4"` max extra length so exposed threads don't snag wires or hands).
+* **Washers:** Always place a washer under a bolt head or nut bearing against **polycarbonate, wood, or 3D-printed parts** to spread load and prevent cracking.
+* **Blue Threadlocker (Loctite 242/243):** Used on metal-to-metal threaded holes (such as gearbox standoffs or tapped plates) where a nylock nut cannot be used. **Never put Loctite on polycarbonate or 3D-printed plastics—it chemically cracks plastic.**
+
+### Blind (Pop) Rivets
+Team 2064 uses **`3/16"` aluminum pop rivets** (and `1/8"` for light panels) for fast, permanent sheet-metal and gusset joints where you only have access to one side.
+* Match the rivet grip range to total material thickness.
+* Ensure the rivet flange sits completely flat before squeezing the rivet gun.
+
+---
+
+## 3. Fastener Best Practices
+
+1. **Always start threads by hand.** If a bolt resists in the first two turns, stop—you are cross-threading it or have the wrong pitch (`#10-24` vs. `#10-32`).
+2. **Watch tubing crush.** Thin-walled aluminum box tubing (`0.0625"` wall) crushes if you over-torque a through-bolt without an internal spacer or crush sleeve.
+3. **Never mix unsorted fasteners back into bins.** Check the thread gauge at the hardware rack if you are unsure.

@@ -175,7 +175,7 @@
         ]
       },
       {
-        q: "If the lead put you on this job all season, you would not be annoyed.",
+        q: "If you worked on this job all season, you would not be annoyed.",
         a: [
           { text: "Packaging the robot so the intake, climber, and bumpers fit.", scores: { cad: 3 } },
           { text: "Cutting, fitting, and rebuilding the same part until it holds.", scores: { fab: 3 } },
@@ -198,7 +198,7 @@
         path: "/fabrication/fabricationadvanced/",
         label: "Start Pathway 2.2",
         why: "You trust a part in your hand more than a part on a screen. This path is the CNC, lathe, mill, and printers, after a separate machine sign-off.",
-        next: "General shop safety is not machine clearance. Ask the fabrication lead which machine comes first."
+        next: "General shop safety is not machine clearance. Ask a mentor which machine comes first."
       },
       prog: {
         title: "Software and Controls",
@@ -212,14 +212,14 @@
         path: "/media/medialanding/",
         label: "Start Pathway 2.4",
         why: "You notice the story, the sponsor, and the room. Imagery, business, and outreach are how the Panther Project gets funded and judged off the field.",
-        next: "NEMO is a primary path. Ask the media lead for one real job this week, not a watch-from-the-side role."
+        next: "NEMO is a primary path. Ask a mentor for one real media or outreach job this week, not a watch-from-the-side role."
       },
       strat: {
         title: "Strategy and scouting",
         path: "/media/medialanding/",
-        label: "Talk to the strategy lead",
+        label: "Start Pathway 2.4 & Scouting",
         why: "You want the match plan, not only the mechanism. On this team that work sits with Media and NEMO: scouting sheets, partner picks, and ranking points.",
-        next: "Tell that lead you want scouting, not imagery. The quiz is a hint. The lead places you."
+        next: "Let a mentor know you want to focus on scouting and match strategy. The quiz is a starting point to guide your first week."
       }
     };
   
