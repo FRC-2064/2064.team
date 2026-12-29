@@ -64,15 +64,15 @@
     <div id='viewer-root'>
         <div id='viewport' onclick='reset()'>
             <div id='canvas-wrap'>
-                <img id='main-bg' src='/img/machine.png' onerror="useFallbackImage(this)">
+                <img id='main-bg' onerror="useFallbackImage(this)">
                 <div id='hotspots'></div>
             </div>
         </div>
         <!-- Lens pulled out to explicitly guarantee foreground layer overlap -->
-        <div id='lens'><img id='lens-img' src='/img/machine.png' onerror="useFallbackImage(this)"></div>
+        <div id='lens'><img id='lens-img' onerror="useFallbackImage(this)"></div>
         <div id='minimap-wrapper'>
             <div id='minimap-container'>
-                <img id='minimap-img' src='/img/machine.png' onerror="useFallbackImage(this)">
+                <img id='minimap-img' onerror="useFallbackImage(this)">
                 <div id='minimap-radar'></div>
             </div>
         </div>
@@ -240,9 +240,11 @@
             radar.style.left = (s.cx * 100) + '%';
             radar.style.top = (s.cy * 100) + '%';
         }
-        img.onload = () => { centerImage(); init(); };
+        img.onload = init;
         window.onresize = () => { if(cur !== -1) goTo(cur); else centerImage(); };
-        if(img.complete) { centerImage(); init(); }
+        img.src = embeddedImage;
+        lensImg.src = embeddedImage;
+        document.getElementById('minimap-img').src = embeddedImage;
     </script>
 </body>
 </html>
