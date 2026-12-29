@@ -1,90 +1,103 @@
 ---
 title: "2.4.1 - Branding Guideline"
+description: "Official Team 2064 colors, typography, logos, and document standards for print, Drive documents, and web."
 ---
 
-> **Objective:** Maintain a consistent professional identity across all Team 2064 media, documents, and apparel to ensure brand recognition within FIRST and our local community.
+import { LinkButton } from '@astrojs/starlight/components';
 
----
-
-## 🎨 Official Branding Assets
-All approved logos, wordmarks, and design assets are stored in the team's central repository. Use these files to ensure high-resolution output for all projects.
-
-[Access Team Branding Drive :material-google-drive:](https://drive.google.com/drive/u/2/folders/1bURLWlWfI5qS3mBEwMiyiCvdiE9x5roL)
+> **Objective:** Maintain a consistent professional identity across all Team 2064 media, documents, apparel, and websites to ensure clear recognition within *FIRST* and our local community.
 
 ---
 
-## 📝 Team Naming Conventions
-Consistency in our name is vital for scouting and community relations.
+## Official Branding Assets
+
+All approved logos, wordmarks, fonts, and design assets are stored in the team's shared Branding folder in Google Drive. Always start from these official source files rather than copying screenshots.
+
+<LinkButton
+  href="https://drive.google.com/drive/folders/1bURLWlWfI5qS3mBEwMiyiCvdiE9x5roL"
+  variant="primary"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  Open Team Branding Drive
+</LinkButton>
+
+---
+
+## Team Naming Conventions
+
+Consistency in our name is vital for scouting, judging, and community outreach.
 
 * **Official Titles:** Use `Team 2064 | The Panther Project` for document titles and social media.
-    * *Note:* Use `2064 : The Panther Project` only if the platform does not support the "|" character.
+  * *Note:* Use `2064 : The Panther Project` only if a platform does not support the `|` character.
 * **Abbreviated:** `FRC Team 2064` or `The Panther Project`.
-* **Numerical:** `2064` (Only when FIRST / FRC context is clearly implied).
-* **Local Community:** Use `Pomperaug Robotics` when communicating with Middlebury, Southbury, and surrounding towns.
+* **Numerical:** `2064` (only when *FIRST* / FRC context is clearly implied).
+* **Local Community:** Use `Pomperaug Robotics` when communicating with Middlebury, Southbury, and surrounding Region 15 towns.
 
 ---
 
-## 🖼️ Logo & Wordmark Usage
+## Logo & Wordmark Usage
 
 ### The Primary Logo
 The primary logo consists of the **Pomperaug P** with **2064** aligned with the base.
-* **Standard Use:** Centered on the first page of major documents (Branding Guidelines, Tech Binders).
-* **Vertical Use:** For narrow spaces (backpacks/duffles), use the alternate logo with a scaled "2064" aligned to the edge of the "P".
-* **Flair:** An isogrid background may be added for jerseys or high-impact materials.
+* **Standard Use:** Centered on the cover page of major documents (Branding Guidelines, Tech Binders, Handbooks).
+* **Vertical Use:** For narrow spaces (backpacks, duffles), use the alternate logo with a scaled `2064` aligned to the edge of the `P`.
+* **Flair:** An isogrid background may be added for jerseys or high-impact graphics.
 
 ### Wordmarks
 * **Primary:** "Panther Project" in **Red**, above "2064" in **Black**, outlined in **White**.
-* **Alternate:** An all-black wordmark is used for grayscale or internal documents.
-
-
+* **Alternate:** An all-black wordmark used for document headers, grayscale prints, and internal materials.
 
 ---
 
-## 🔴 Color Palette & Typography
+## Color Palette & Typography
 
-### Official Colors
-| Element | Hex Code | Use Case |
-| :--- | :--- | :--- |
-| **Background** | `#FFFFFF` | Standard document background. |
-| **Primary Text** | `#000000` | Standard text on light backgrounds. |
-| **Isogrid/Heading** | `#414143` | Background flair and accent text. |
-| **Primary Accent** | `#CD2030` | High-importance accent text. |
-| **Secondary Accent** | `#808285` | Lower-importance accent text. |
+### Official Colors (Pantone-Derived Standard)
+| Element | Hex Code | Print Reference | Use Case |
+| :--- | :--- | :--- | :--- |
+| **Background** | `#FFFFFF` | White | Standard document background. |
+| **Primary Text** | `#000000` | Black | Standard text on light backgrounds. |
+| **Isogrid / Charcoal** | `#414143` | Charcoal | Background flair, dark surfaces, and accent headings. |
+| **Primary Accent (Panther Red)** | `#CD2030` | PMS 186c | High-importance accents, headers, and brand highlights. |
+| **Secondary Accent (Cool Gray)** | `#808285` | PMS 424c | Captions, dividers, and secondary accents. |
 
-### Typography (Roboto Family)
-All documents must adhere to the following **Roboto** font specifications:
+### Typography for Documents & Print (Roboto Family)
+All Team 2064 Google Docs, PDFs, Tech Binders, and printed materials use the **Roboto** font family:
 
-* **Titles:** 26 pt, Black, Italics, Bold, Title Case.
-* **Headings:** 20 pt, Black, Italics, Bold, UPPERCASE.
-* **Standard Text:** 12 pt, Regular.
+* **Titles:** 26 pt, Black, Italic, Bold, Title Case.
+* **Headings:** 20 pt, Black, Italic, Bold, UPPERCASE.
+* **Subheadings / Sections:** 14 pt, Black, Italic, Bold, Title Case.
 * **Subtitles:** 15 pt, Light, Title Case.
-* **Subscripts:** 8 pt, Light.
-* **Special Note:** The *Pomperaug Robotics* font is permitted for banners and posters but **never** in official document body text.
+* **Standard Body Text:** 12 pt, Regular.
+* **Subscripts / Captions / Footnotes:** 8 pt, Light.
+* **Display Font:** The *Pomperaug Robotics* custom font is permitted for banners, posters, and logos, but **never** for body text in official documents.
+
+:::note[Websites & Web Apps]
+Team 2064 websites and web apps (`2064.team` and `finance.2064.team`) use the shared `@frc2064/ui` design system for accessible web components and dark/light theming. Keep Drive documents, slide decks, and printed handouts on the Roboto + Pantone document standard above.
+:::
 
 ---
 
-## 📄 Document Structure Standard
+## Document Structure Standard
+
 All official Team 2064 documents must contain these structural elements:
 
-1.  **Header:** Alternate wordmark in the top-left corner (Position: X 0.5, Y 0.25).
-2.  **Document Title:** Right-aligned in the header using the Heading font structure.
-3.  **Footer:** Page count centered in the footer.
-4.  **Cover Page:** Must feature the full team name (`Team 2064 | The Panther Project`) in Title font and the primary logo centered.
+1. **Header:** Alternate wordmark in the top-left corner (Position: X `0.5"`, Y `0.25"`).
+2. **Document Title:** Right-aligned in the header using the Heading style (UPPERCASE).
+3. **Footer:** Page count centered in the footer.
+4. **Cover Page:** Full team name (`2064 | The Panther Project` or `Team 2064 | The Panther Project`) in Title style with the primary logo centered below.
 
 ---
 
-## ✅ Module Deliverable: Branding Check
+## Module Deliverable: Branding Check
+
 To show you understand the guidelines, complete the following:
 
-### 🚦 Step 1: Resource Familiarity
-Download the primary logo and the Roboto font family from the **Team Branding Drive**.
-
-### 🛠️ Step 2: Identification Activity
-Create a team button ensuring you have used the correct official team name format as specified in these guidelines.
-
-[Submit Branding Review :material-check-decagram:](https://forms.gle/PJuHm9MqTbs4jVVs7)
+1. **Resource Familiarity:** Download the primary logo and the Roboto font family from the **Team Branding Drive**.
+2. **Design Practice:** Create a team button or graphic using the official team name format, Pantone color codes, and approved logo proportions.
+3. **Mentor Review:** Share your completed file with a mentor for sign-off before sending anything to print.
 
 ---
 
-### 🎉 Module Complete!
-You now have the tools to represent the Panther Project professionally!
+### Module Complete
+You now have the tools to represent the Panther Project consistently across print, Drive, and web.

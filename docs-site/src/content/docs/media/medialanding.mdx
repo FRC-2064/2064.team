@@ -1,35 +1,33 @@
 ---
 title: "Pathway 2.4: Media & NEMO"
+description: "Master branding, graphic design, equipment, and communication tools to represent FRC Team 2064."
 ---
 
-> Our team is more than just a robot. Master the tools and skills needed to build the Team 2064 brand.
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+> Our team is more than just a robot. Master the tools and skills needed to build and represent the Team 2064 brand.
 
 ---
 
-<div class="grid cards" markdown>
-
--   <span style="color: var(--md-primary-fg-color);">:material-printer-outline:</span> **Cricut & Button Maker**
-
-    ---
-
-    Learn how to operate the vinyl cutter and button presses to create team merchandise and decals.
-
-    [View Equipment Guides](/media/cricut/)
-
--   <span style="color: var(--md-primary-fg-color);">:material-palette:</span> **Adobe Design Suite**
-
-    ---
-
-    Access our branding guidelines and learn the basics of Photoshop and Illustrator for team media.
-
-    [Start Design Modules](/media/photoshop/)
-
--   <span style="color: var(--md-primary-fg-color);">:material-microphone:</span> **Public Speaking**
-
-    ---
-
-    Prepare for Impact Award presentations and pit speaking by mastering communication skills.
-
-    [View Speaking Guide](/media/publicspeaking/)
-
-</div>
+<CardGrid>
+  <LinkCard
+    title="2.4.1 - Branding Guideline"
+    description="Official Team 2064 colors, Roboto typography, logos, and document standards."
+    href="/media/branding/"
+  />
+  <LinkCard
+    title="Adobe Design Suite (2.4.2 & 2.4.3)"
+    description="Photo editing in Photoshop and vector artwork in Illustrator for team media."
+    href="/media/photoshop/"
+  />
+  <LinkCard
+    title="Cricut & Button Maker (2.4.4 & 2.4.5)"
+    description="Operate the vinyl cutter and button presses to create team decals, signage, and buttons."
+    href="/media/cricut/"
+  />
+  <LinkCard
+    title="2.4.6 - Public Speaking"
+    description="Prepare for FIRST Impact Award presentations, pit interviews, and outreach events."
+    href="/media/publicspeaking/"
+  />
+</CardGrid>

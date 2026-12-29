@@ -1,3 +1,57 @@
 ---
 title: "1.4.11 - Soldering Iron"
+description: "Safe setup, tinning, wire splicing, heat-shrink insulation, and cleanup for FRC electronics soldering."
 ---
+
+> **Objective:** Safely operate a soldering iron to tin wire leads, join FRC sensor and power wires reliably, and insulate every joint cleanly so it survives competition vibration.
+
+:::note[Prerequisites]
+Complete **1.3.1 - General Safety**, **1.3.3 - Certification Quiz**, **1.3.4 - Safety & Level 1 Practical**, and **1.3.2 - Machine Safety**.
+:::
+
+:::danger[Extreme Heat & Fumes]
+A soldering iron tip runs at **650°F–750°F (350°C–400°C)**—it causes instant severe burns and stays hot for minutes after power-off. Always hold the iron strictly by the insulated handle, return it to its weighted stand every time you pause, and run the fume extractor while soldering.
+:::
+
+---
+
+## 1. When to Solder vs. Crimp in FRC
+
+* **Prefer crimping (Anderson Powerpoles, ferrules) for main robot power runs** (`10–14 AWG`) and modular motor disconnects so parts can be swapped fast in the pit.
+* **Use soldering** for small sensor harnesses (`18–26 AWG`), LED strips, custom PCB headers, CAN bus splices where connectors don't fit, and encoder/limit-switch pigtails.
+
+---
+
+## 2. Workstation Setup & Safety
+
+1. **Safety glasses on**—molten solder and flux can spatter unexpectedly.
+2. **Turn on the fume extractor** and place it close to your joint so flux smoke pulls away from your face.
+3. **Use a silicone soldering mat and helping hands / vise** to hold wires still—never hold a wire close to the joint with your bare fingers (copper conducts heat fast!).
+4. **Prep your tip cleaner:** Use brass wool (or a lightly damp sponge).
+5. **Wash your hands with soap and water** after handling solder and flux, and keep all food and drinks out of the soldering area.
+
+---
+
+## 3. Step-by-Step Wire Splice (Lineman's Splice)
+
+1. **Slide Heat-Shrink Tubing On FIRST:** Cut a piece of heat-shrink tubing long enough to cover the bare splice plus `1/4"` of insulation on each side, and slide it far down one wire before soldering. *(Everyone forgets this once—make it a habit!)*
+2. **Strip & Clean:** Strip `~3/8"` of insulation cleanly without nicking copper strands.
+3. **Tin the Iron Tip:** Once heated (`~700°F` / `370°C` for lead-free solder), wipe the tip in brass wool and melt a tiny film of fresh solder onto the tip for good heat transfer.
+4. **Make a Mechanical Connection First:** Interlock the stripped strands in an inline twist (lineman's splice) so the joint holds together physically before solder even touches it.
+5. **Heat the Wire, Not Just the Solder:** Touch the tinned tip to the underside of the copper splice for 1–2 seconds, then feed solder into the **heated wire** from the opposite side until it wicks smoothly through the strands. Remove solder first, then the iron.
+6. **Hold Still While Cooling:** Do not blow on or wiggle the joint for 2–3 seconds while it solidifies. A good joint is smooth and concave; a dull, lumpy blob is a **cold joint** and must be reheated.
+7. **Insulate with Heat Shrink:** Once cool, center the heat-shrink tubing over the splice and shrink it evenly with a heat gun (keep the heat gun moving so you don't melt wire insulation).
+
+---
+
+## 4. Shutdown & Cleanup
+
+- [ ] Wipe the tip in brass wool and apply a light protective coat of solder ("tinning before shutdown") so the tip doesn't oxidize.
+- [ ] Turn the soldering station **OFF** (and unplug if it has no power switch) and confirm the iron is safely seated in its stand.
+- [ ] Turn off the fume extractor, coil cords neatly, and wash your hands before touching snacks or leaving the shop.
+
+---
+
+## Mentor Check-Off
+
+Show a mentor one completed inline wire splice with heat shrink that passes a gentle tug test and has no exposed copper, cold solder blobs, or melted insulation.

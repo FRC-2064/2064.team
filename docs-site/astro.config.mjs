@@ -84,11 +84,6 @@ const sidebar = [
             items: [{ slug: 'fabrication/level1/3dprinter' }]
           },
           {
-            label: 'Skill Check - Level 01',
-            collapsed: true,
-            items: [{ slug: 'fabrication/level1/handtoolsquiz' }]
-          },
-          {
             label: 'Level 02 Overview',
             collapsed: true,
             items: [{ slug: 'fabrication/level2/level2' }]
@@ -165,9 +160,9 @@ const sidebar = [
             items: [
               { slug: 'fabrication/level3/level3' },
               { slug: 'fabrication/level3/3dprinting2' },
-              { slug: 'fabrication/level3/stationary/sander' },
               { slug: 'fabrication/level3/stationary/horizontalsaw' },
               { slug: 'fabrication/level3/stationary/woodbandsaw' },
+              { slug: 'fabrication/level3/stationary/sander' },
               { slug: 'fabrication/level3/lathe' },
               { slug: 'fabrication/level3/millingmachine' },
               { slug: 'fabrication/level3/machinelessons' }
@@ -190,6 +185,7 @@ const sidebar = [
         label: 'Pathway 2.3: Software & Controls',
         collapsed: true,
         items: [
+          { slug: 'engineering/programminglanding' },
           { slug: 'engineering/programming/WPIlib' },
           { slug: 'engineering/programming/filestructure' },
           { slug: 'engineering/programming/sensors' },
@@ -260,6 +256,7 @@ const sidebar = [
     collapsed: true,
     items: [
       { slug: 'resources/resourceslanding' },
+      { slug: 'resources/quiz' },
       { slug: 'resources/outline' },
       { slug: 'resources/frckeywords' },
       { slug: 'resources/rubric' }
@@ -283,7 +280,7 @@ export default defineConfig({
       social: [
         {
           icon: 'github',
-          label: 'MkDocs source repository',
+          label: 'Team 2064 docs repository',
           href: 'https://github.com/FRC-2064/2064.team'
         },
         {

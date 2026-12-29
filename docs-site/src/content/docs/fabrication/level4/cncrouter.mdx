@@ -23,8 +23,9 @@ Before heading to the machine, you must prepare your G-Code.
 7. **Editing** After Processing, a window will load previewing the **G-Code** - You will need to edit this file and remove the **X0 Y0 G53** Lines which are referencing a home positition that does not exist.
 8. **Transfer:** Save the `.nc` file to a USB drive.
 
-![Fusion 360 CAM Setup](/img/placeholder-cam.png)
-<p align="center">*Screencap of the WCS orientation and Post-Process menu.*</p>
+:::note[Shop photo pending]
+*Screenshot of the Fusion 360 WCS orientation and Post-Process menu will be added here. Ask a mentor to verify your WCS corner and post-processor before exporting `.nc` code.*
+:::
 
 ---
 
@@ -49,8 +50,9 @@ How we hold the material down is critical for accuracy.
 * **GOAT Board:** Our custom fixturing system for smaller parts or aluminum.
 * **Mechanical Clamps:** Use only if the toolpath stays at least 1" away from clamp locations.
 
-![Workholding Setup](/img/placeholder-workholding.png)
-<p align="center">*Photo of the Vacuum Table zones or GOAT board setup.*</p>
+:::note[Shop photo pending]
+*Photo of the GOAT board and mechanical clamp workholding setup will be added here. Confirm clamp clearance with a mentor before zeroing.*
+:::
 
 ---
 
@@ -117,3 +119,4 @@ graph TD
 
     H -- Yes --> F
     H -- No --> I[Complete Job / Cleanup]
+```

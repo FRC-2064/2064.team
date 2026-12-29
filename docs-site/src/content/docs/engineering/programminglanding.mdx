@@ -1,5 +1,82 @@
 ---
-title: "programminglanding"
+title: "Pathway 2.3: Software & Controls"
+description: "Learn Java, WPILib, robot file structure, sensors, state machines, and control boards to bring Team 2064 robots to life."
 ---
 
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
 
+> **Objective:** Write, deploy, and test clean Java robot code using WPILib, GitHub, and Team 2064's subsystem architecture.
+
+:::note[Prerequisites]
+Complete **Phase 1: Rookie Foundations**—including **Module 1.5 (XRP Starter Bot)** and **1.1.6 (Power On)**—before deploying code to a full-size robot. Never enable a competition robot without a mentor present and clear safety announcements.
+:::
+
+---
+
+## Pathway Modules
+
+Work through the published modules below with a programming mentor. Lessons marked *Coming Soon* are being expanded from our GitHub reference repositories.
+
+<CardGrid>
+  <LinkCard
+    title="2.3.1 - Java & WPILib Basics"
+    description="Core Java concepts, WPILib command-based foundations, and motor APIs. (Coming Soon)"
+    href="/engineering/programming/WPIlib/"
+  />
+  <LinkCard
+    title="2.3.2 - File Structure"
+    description="How Team 2064 organizes robot projects, constants, subsystems, and commands."
+    href="/engineering/programming/filestructure/"
+  />
+  <LinkCard
+    title="2.3.3 - Sensor Integration"
+    description="Encoders, Pigeon gyros, limit switches, and distance sensors. (Coming Soon)"
+    href="/engineering/programming/sensors/"
+  />
+  <LinkCard
+    title="2.3.4 - Autonomous Routines"
+    description="Odometry, trajectory following, and reliable auto routines. (Coming Soon)"
+    href="/engineering/programming/autonomous/"
+  />
+  <LinkCard
+    title="2.3.5 - Vision Processing"
+    description="AprilTags, Limelight pose estimation, and field-relative targeting. (Coming Soon)"
+    href="/engineering/programming/vision/"
+  />
+  <LinkCard
+    title="2.3.6 - PID Control & Tuning"
+    description="Closed-loop velocity and position control for mechanisms. (Coming Soon)"
+    href="/engineering/programming/advancedjava/"
+  />
+  <LinkCard
+    title="2.3.7 - Control Board"
+    description="Binding driver and operator controls cleanly to robot actions."
+    href="/engineering/programming/controlboard/"
+  />
+  <LinkCard
+    title="2.3.8 - States & State Machines"
+    description="Coordinating complex multi-mechanism actions safely with state machines."
+    href="/engineering/programming/subsystems/statemachines/"
+  />
+  <LinkCard
+    title="2.3.9 - Subsystems"
+    description="Structuring hardware I/O, periodic telemetry, and subsystem APIs."
+    href="/engineering/programming/subsystems/subsystems/"
+  />
+</CardGrid>
+
+---
+
+## Team 2064 Code References on GitHub
+
+All official Team 2064 robot code and software libraries live under the [FRC-2064 GitHub organization](https://github.com/FRC-2064):
+
+* **[FRC-2064/Subsystem-Snippets](https://github.com/FRC-2064/Subsystem-Snippets):** Reusable reference implementations for common FRC subsystems and motor setups.
+* **[FRC-2064/Rhizome](https://github.com/FRC-2064/Rhizome):** Configuration-driven autonomous route planning and offline field simulation.
+* **[FRC-2064/Liana](https://github.com/FRC-2064/Liana):** Custom FRC control board software.
+* **[FRC-2064/DistanceSensorUSB](https://github.com/FRC-2064/DistanceSensorUSB) & [FRC-2064/DistanceSensorCAN](https://github.com/FRC-2064/DistanceSensorCAN):** Team 2064 sensor integration projects.
+* **[FRC-2064/2026_comp](https://github.com/FRC-2064/2026_comp) & [FRC-2064/2025-Comp](https://github.com/FRC-2064/2025-Comp):** Archived competition robot codebases for Bandit (2026) and Leviathon (2025).
+
+:::tip[Before Your First Deploy]
+Check in with a programming mentor, clone the active robot repository using Git, and walk through **2.3.2 - File Structure** and **2.3.9 - Subsystems** before opening your first pull request.
+:::
