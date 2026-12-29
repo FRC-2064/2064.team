@@ -217,7 +217,7 @@
       strat: {
         title: "Strategy and scouting",
         path: "/media/medialanding/",
-        label: "Start Pathway 2.4 & Scouting",
+        label: "Start Pathway 2.4",
         why: "You want the match plan, not only the mechanism. On this team that work sits with Media and NEMO: scouting sheets, partner picks, and ranking points.",
         next: "Let a mentor know you want to focus on scouting and match strategy. The quiz is a starting point to guide your first week."
       }
@@ -275,6 +275,7 @@
       var link = el("result-link");
       link.href = result.path;
       link.textContent = result.label;
+      el("scouting-link").hidden = best !== "strat";
       el("result-container").style.display = "block";
     }
   
