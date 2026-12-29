@@ -1,0 +1,133 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  robot: CollectionEntry<'robots'>;
+}
+
+const { robot } = Astro.props;
+const {
+  name,
+  season,
+  game,
+  summary,
+  image,
+  awards,
+  techBinderUrl,
+  onshapeUrl,
+  codeUrl,
+  videoUrl,
+  tbaUrl
+} = robot.data;
+
+const showGameSubtitle = Boolean(game && game !== name);
+const hasEngineeringLinks = Boolean(techBinderUrl || onshapeUrl || codeUrl || videoUrl);
+---
+
+<article class="seg-row p-5 sm:p-6" role="listitem">
+  <div class="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+    <div class="min-w-0 flex-1 space-y-2.5">
+      <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        <span
+          class="brand-title type-num text-2xl sm:text-[26px]"
+          style="color: var(--color-brand-accent-text)"
+        >
+          {season}
+        </span>
+
+        <h3 class="brand-title text-xl sm:text-2xl" style="color: var(--color-on-surface)">
+          {name}
+        </h3>
+
+        {showGameSubtitle && (
+          <span class="type-body-sm font-medium" style="color: var(--color-on-surface-subtle)">
+            {game}
+          </span>
+        )}
+      </div>
+
+      {awards.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {awards.map((award) => (
+            <span class="chip chip-sm chip-primary">{award}</span>
+          ))}
+        </div>
+      )}
+
+      <p class="type-body max-w-3xl" style="color: var(--color-on-surface-variant)">
+        {summary}
+      </p>
+
+      <div class="flex flex-wrap items-center gap-2 pt-0.5">
+        {techBinderUrl && (
+          <a
+            class="btn btn-filled btn-sm no-underline"
+            href={techBinderUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Tech Binder
+          </a>
+        )}
+
+        {onshapeUrl && (
+          <a
+            class="btn btn-tonal btn-sm no-underline"
+            href={onshapeUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Onshape CAD
+          </a>
+        )}
+
+        {codeUrl && (
+          <a
+            class="btn btn-secondary btn-sm no-underline"
+            href={codeUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Code (GitHub)
+          </a>
+        )}
+
+        {videoUrl && (
+          <a
+            class="btn btn-tonal btn-sm no-underline"
+            href={videoUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Season video ↗
+          </a>
+        )}
+
+        {tbaUrl && (
+          <a
+            class={`btn btn-sm no-underline ${hasEngineeringLinks ? 'btn-text' : 'btn-secondary'}`}
+            href={tbaUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            The Blue Alliance ↗
+          </a>
+        )}
+      </div>
+    </div>
+
+    {image && (
+      <div
+        class="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl sm:w-56 md:w-64"
+        style="background: #141416"
+      >
+        <img
+          src={image}
+          alt={`${name} — FRC Team 2064 ${season} robot`}
+          class="h-full w-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    )}
+  </div>
+</article>

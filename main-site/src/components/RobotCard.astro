@@ -6,7 +6,21 @@ interface Props {
 }
 
 const { robot } = Astro.props;
-const { name, season, game, summary, image, techBinderUrl, onshapeUrl, codeUrl } = robot.data;
+const {
+  name,
+  season,
+  game,
+  summary,
+  image,
+  awards,
+  techBinderUrl,
+  onshapeUrl,
+  codeUrl,
+  videoUrl,
+  tbaUrl
+} = robot.data;
+
+const hasEngineeringLinks = Boolean(techBinderUrl || onshapeUrl || codeUrl || videoUrl);
 ---
 
 <article class="group brand-card brand-card-interactive relative flex h-full flex-col overflow-hidden">
@@ -31,7 +45,7 @@ const { name, season, game, summary, image, techBinderUrl, onshapeUrl, codeUrl }
         style="background: var(--color-brand-red); color: #ffffff"
       >
         <span>{season}</span>
-        {game && (
+        {game && game !== name && (
           <>
             <span style="opacity: 0.65">·</span>
             <span>{game}</span>
@@ -42,15 +56,25 @@ const { name, season, game, summary, image, techBinderUrl, onshapeUrl, codeUrl }
   </div>
 
   <div class="flex flex-1 flex-col gap-3.5 p-6">
-    <h3 class="brand-title text-2xl sm:text-[28px]" style="color: var(--color-on-surface)">
-      {name}
-    </h3>
+    <div class="space-y-2">
+      <h3 class="brand-title text-2xl sm:text-[28px]" style="color: var(--color-on-surface)">
+        {name}
+      </h3>
+
+      {awards.length > 0 && (
+        <div class="flex flex-wrap gap-1.5">
+          {awards.map((award) => (
+            <span class="chip chip-sm chip-primary">{award}</span>
+          ))}
+        </div>
+      )}
+    </div>
 
     <p class="type-body flex-1" style="color: var(--color-on-surface-variant)">
       {summary}
     </p>
 
-    <div class="flex flex-wrap gap-2 pt-1">
+    <div class="flex flex-wrap items-center gap-2 pt-1">
       {techBinderUrl && (
         <a
           class="btn btn-filled btn-sm no-underline"
@@ -81,6 +105,28 @@ const { name, season, game, summary, image, techBinderUrl, onshapeUrl, codeUrl }
           rel="noreferrer"
         >
           Code (GitHub)
+        </a>
+      )}
+
+      {videoUrl && (
+        <a
+          class="btn btn-tonal btn-sm no-underline"
+          href={videoUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Season video ↗
+        </a>
+      )}
+
+      {tbaUrl && (
+        <a
+          class={`btn btn-sm no-underline ${hasEngineeringLinks ? 'btn-text' : 'btn-tonal'}`}
+          href={tbaUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {hasEngineeringLinks ? 'TBA ↗' : 'The Blue Alliance ↗'}
         </a>
       )}
     </div>

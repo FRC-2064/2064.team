@@ -10,9 +10,12 @@ const robots = defineCollection({
     game: z.string().optional(),
     summary: z.string(),
     image: z.string().optional(),
+    awards: z.array(z.string()).default([]),
     techBinderUrl: z.url().optional(),
     onshapeUrl: z.url().optional(),
     codeUrl: z.url().optional(),
+    videoUrl: z.url().optional(),
+    tbaUrl: z.url().optional(),
     featured: z.boolean().default(false),
     order: z.number().optional()
   })

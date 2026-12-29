@@ -18,9 +18,9 @@ order: 1
 ---
 ```
 
-Images go in [public/images](public/images). Leave `public` out of the path and match the capitalization of the file extension. Add `techBinderUrl`, `onshapeUrl` and `codeUrl` as they're available.
+Images go in [public/images](public/images). Leave `public` out of the path and match the capitalization of the file extension. Add `awards`, `techBinderUrl`, `onshapeUrl`, `codeUrl`, `videoUrl`, and `tbaUrl` as they're available.
 
-The home page shows up to two featured robots. If none are featured, it shows the first two in the list. Lower `order` numbers come first, and we use the newer season to break a tie. If you add a third featured robot and it only shows up on the Robots page, check the order on the other two.
+The home page shows up to two featured robots. If none are featured, it shows the first two in the list. Lower `order` numbers come first, and we use the newer season to break a tie. On the Robots page, recent seasons (2023 and newer, plus any `featured: true` robot) render in the visual card grid while earlier seasons appear in the chronological Legacy archive (showing a photo thumbnail whenever `image` is set). If you add a third featured robot and it only shows up on the Robots page, check the order on the other two.
 
 ## Adding an event
 
