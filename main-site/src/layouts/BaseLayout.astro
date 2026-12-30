@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import SiteFooter from '../components/SiteFooter.astro';
 import AppHeader from '../components/AppHeader.svelte';
-import SiteNotice from '../components/SiteNotice.svelte';
 import { SITE_TITLE, getDocsUrl } from '../data/site';
 
 interface Props {
@@ -42,7 +41,6 @@ const docsUrl = getDocsUrl(import.meta.env.DEV);
   </head>
   <body class="flex min-h-screen flex-col text-on-surface antialiased">
     <AppHeader pathname={Astro.url.pathname} docsUrl={docsUrl} client:load />
-    <SiteNotice client:load />
     <main class="flex-1">
       <slot />
     </main>
