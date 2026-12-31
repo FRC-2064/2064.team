@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { ArrowUpRight, Award } from 'lucide-svelte';
 
 interface Props {
   robot: CollectionEntry<'robots'>;
@@ -62,10 +63,17 @@ const hasEngineeringLinks = Boolean(techBinderUrl || onshapeUrl || codeUrl || vi
       </h3>
 
       {awards.length > 0 && (
-        <div class="flex flex-wrap gap-1.5">
-          {awards.map((award) => (
-            <span class="chip chip-sm chip-primary">{award}</span>
-          ))}
+        <div
+          class="flex items-start gap-1.5 text-xs font-medium leading-[18px]"
+          style="color: var(--color-on-surface)"
+        >
+          <Award
+            size={14}
+            class="mt-[2px] shrink-0"
+            style="color: var(--color-brand-accent-text)"
+            aria-hidden="true"
+          />
+          <span>{awards.join(' · ')}</span>
         </div>
       )}
     </div>
@@ -115,7 +123,8 @@ const hasEngineeringLinks = Boolean(techBinderUrl || onshapeUrl || codeUrl || vi
           target="_blank"
           rel="noreferrer"
         >
-          Season video ↗
+          <span>Season video</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       )}
 
@@ -126,7 +135,8 @@ const hasEngineeringLinks = Boolean(techBinderUrl || onshapeUrl || codeUrl || vi
           target="_blank"
           rel="noreferrer"
         >
-          {hasEngineeringLinks ? 'TBA ↗' : 'The Blue Alliance ↗'}
+          <span>{hasEngineeringLinks ? 'TBA' : 'The Blue Alliance'}</span>
+          <ArrowUpRight size={14} aria-hidden="true" />
         </a>
       )}
     </div>

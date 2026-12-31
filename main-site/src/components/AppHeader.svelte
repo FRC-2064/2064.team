@@ -70,7 +70,12 @@
   </div>
 </header>
 
-<M3Drawer open={drawerOpen} title="2064 · Menu" onclose={() => (drawerOpen = false)}>
+<M3Drawer
+  open={drawerOpen}
+  title="2064 · Menu"
+  mobileBottom
+  onclose={() => (drawerOpen = false)}
+>
   <nav aria-label="Mobile navigation">
     <SegmentedList ariaLabel="Site pages">
       <SegmentedRow
@@ -89,4 +94,14 @@
       {/each}
     </SegmentedList>
   </nav>
+
+  {#snippet footer()}
+    <a
+      href="/sponsors/"
+      class="btn btn-tonal w-full no-underline"
+      onclick={() => (drawerOpen = false)}
+    >
+      Support 2064
+    </a>
+  {/snippet}
 </M3Drawer>
