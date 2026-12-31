@@ -30,7 +30,7 @@
         "@astrojs/mdx": "^5.0.4",
         "@astrojs/svelte": "^7.0.0",
         "@astrojs/vercel": "^10.0.6",
-        "@frc2064/ui": "https://github.com/FRC-2064/ui/releases/download/v1.1.0/frc2064-ui-1.1.0.tgz",
+        "@frc2064/ui": "https://github.com/FRC-2064/ui/releases/download/v1.5.0/frc2064-ui-1.5.0.tgz",
         "@tailwindcss/vite": "^4.3.0",
         "astro": "^6.3.1",
         "lucide-svelte": "^0.475.0",
@@ -158,7 +158,7 @@
 
     "@expressive-code/plugin-text-markers": ["@expressive-code/plugin-text-markers@0.42.0", "", { "dependencies": { "@expressive-code/core": "^0.42.0" } }, "sha512-l59lUx8fq1v5g6SpmbDjiU0+7IdfbiWnAyRmtTVSpfhyq+nZMN4UcmYyu2b9Mynhzt7Gr+O+cXyEPDNb2AVWVQ=="],
 
-    "@frc2064/ui": ["@frc2064/ui@https://github.com/FRC-2064/ui/releases/download/v1.1.0/frc2064-ui-1.1.0.tgz", { "peerDependencies": { "lucide-svelte": "^0.475.0", "svelte": "^5.20.0", "tailwindcss": "^4.0.0" }, "hasInstallScript": true }, "sha512-rg1U3ibT2qNG+xBL9ES7v50DrCl3P1YwlJQFrbdYex5lrcMGGL4Q0p6ziyZl/iPOeQIGkjpSiqHDRPJkbWW8YA=="],
+    "@frc2064/ui": ["@frc2064/ui@https://github.com/FRC-2064/ui/releases/download/v1.5.0/frc2064-ui-1.5.0.tgz", { "peerDependencies": { "lucide-svelte": "^0.475.0", "svelte": "^5.20.0", "tailwindcss": "^4.0.0" }, "hasInstallScript": true }, "sha512-AlVmHQROvc1beNFrrtuvI5D3PIyt0iNGiB8EPAccfmoi5A7ldpoAZ80vNabwn5GQzTAMPjKhn8NUwMPkeajm/A=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

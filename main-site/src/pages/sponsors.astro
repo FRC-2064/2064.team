@@ -18,7 +18,7 @@ import {
 
       <div class="relative z-10 grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
         <div>
-          <h1 class="brand-display text-5xl text-white sm:text-6xl lg:text-7xl">
+          <h1 class="brand-display text-4xl text-white sm:text-6xl lg:text-7xl">
             Our <span style="color: var(--color-brand-red)">Sponsors</span>
           </h1>
           <p class="type-body-lg mt-5 max-w-xl" style="color: #C8C9CE">
@@ -105,13 +105,13 @@ import {
     </div>
 
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      {sponsorTiers.map((tier, index) => (
+      {sponsorTiers.map((tier) => (
         <article
-          class="relative flex flex-col gap-5 overflow-hidden rounded-3xl p-6"
+          class={`relative flex flex-col gap-5 overflow-hidden rounded-3xl p-6 ${tier.featured ? '' : 'brand-card'}`}
           style={
             tier.featured
               ? 'background: #19191C; color: #FFFFFF;'
-              : 'background: var(--color-surface-container); color: var(--color-on-surface);'
+              : undefined
           }
         >
           {tier.featured && (
@@ -119,16 +119,21 @@ import {
           )}
 
           <div class="relative z-10 flex items-center justify-between gap-2">
-            <span
-              class={`chip chip-sm ${tier.featured ? '' : index === 1 ? 'chip-primary' : ''}`}
-              style={
-                tier.featured
-                  ? 'background: var(--color-brand-red); color: #ffffff;'
-                  : undefined
-              }
-            >
-              {tier.level}
-            </span>
+            {tier.featured ? (
+              <h3
+                class="chip chip-sm m-0"
+                style="background: var(--color-brand-red); color: #ffffff;"
+              >
+                {tier.level}
+              </h3>
+            ) : (
+              <h3
+                class="brand-eyebrow m-0"
+                style="color: var(--color-on-surface-variant)"
+              >
+                {tier.level}
+              </h3>
+            )}
           </div>
 
           <div class="relative z-10">

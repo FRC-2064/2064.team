@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { StatusText } from '@frc2064/ui';
 
 interface Props {
   event: CollectionEntry<'events'>;
@@ -35,6 +36,13 @@ const categoryLabels: Record<string, string> = {
   outreach: 'Outreach',
   other: 'Event'
 };
+const categoryLabel = categoryLabels[category] ?? category;
+const statusLabel = isUpcoming
+  ? signupUrl
+    ? 'Registration open'
+    : 'Details coming soon'
+  : 'Completed';
+const statusTone = isUpcoming && signupUrl ? 'success' : 'neutral';
 ---
 
 {layout === 'horizontal' ? (
@@ -62,21 +70,17 @@ const categoryLabels: Record<string, string> = {
     </div>
 
     <div class="min-w-0 flex-1 space-y-2">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class={`chip chip-sm ${isUpcoming ? 'chip-primary' : 'chip-neutral'}`}>
-          {categoryLabels[category] ?? category}
+      <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span
+          class="type-label"
+          style={isUpcoming ? 'color: var(--color-brand-accent-text)' : 'color: var(--color-on-surface-variant)'}
+        >
+          {categoryLabel}
         </span>
-        {isUpcoming && signupUrl && (
-          <span class="chip chip-sm chip-success">Registration open</span>
-        )}
-        {!isUpcoming && (
-          <span class="chip chip-sm chip-neutral">Completed</span>
-        )}
-        {location && (
-          <span class="type-body-sm" style="color: var(--color-on-surface-variant)">
-            {location}
-          </span>
-        )}
+        <span aria-hidden="true" class="type-body-sm" style="color: var(--color-on-surface-subtle)">
+          ·
+        </span>
+        <StatusText label={statusLabel} tone={statusTone} fallback={location} />
       </div>
 
       <h3 class="brand-title text-2xl" style="color: var(--color-on-surface)">
@@ -130,16 +134,14 @@ const categoryLabels: Record<string, string> = {
         </span>
       </div>
 
-      <div class="flex flex-wrap justify-end gap-1.5">
-        <span class={`chip chip-sm ${isUpcoming ? 'chip-primary' : 'chip-neutral'}`}>
-          {categoryLabels[category] ?? category}
+      <div class="flex flex-col items-end gap-0.5 text-right">
+        <span
+          class="type-label"
+          style={isUpcoming ? 'color: var(--color-brand-accent-text)' : 'color: var(--color-on-surface-variant)'}
+        >
+          {categoryLabel}
         </span>
-        {isUpcoming && signupUrl && (
-          <span class="chip chip-sm chip-success">Registration open</span>
-        )}
-        {!isUpcoming && (
-          <span class="chip chip-sm chip-neutral">Completed</span>
-        )}
+        <StatusText label={statusLabel} tone={statusTone} />
       </div>
     </div>
 
@@ -161,22 +163,16 @@ const categoryLabels: Record<string, string> = {
       {summary}
     </p>
 
-    {isUpcoming && (
+    {isUpcoming && signupUrl && (
       <div class="pt-1">
-        {signupUrl ? (
-          <a
-            class="btn btn-filled btn-sm no-underline"
-            href={signupUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Sign up
-          </a>
-        ) : (
-          <span class="btn btn-tonal btn-sm pointer-events-none opacity-45" aria-disabled="true">
-            Details coming soon
-          </span>
-        )}
+        <a
+          class="btn btn-filled btn-sm no-underline"
+          href={signupUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Sign up
+        </a>
       </div>
     )}
   </article>

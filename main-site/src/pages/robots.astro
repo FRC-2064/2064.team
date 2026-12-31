@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { ArrowUpRight } from 'lucide-svelte';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RobotCard from '../components/RobotCard.astro';
 import RobotArchiveRow from '../components/RobotArchiveRow.astro';
@@ -41,7 +42,7 @@ const legacyRange =
     <div class="brand-hero-band p-7 sm:p-11">
       <div class="flair-iso flair-iso-on-dark" aria-hidden="true"></div>
       <div class="relative z-10 max-w-3xl">
-        <h1 class="brand-display text-5xl text-white sm:text-6xl lg:text-7xl">
+        <h1 class="brand-display text-4xl text-white sm:text-6xl lg:text-7xl">
           Competition <span style="color: var(--color-brand-red)">Robots</span>
         </h1>
         <p class="type-body-lg mt-4 max-w-2xl" style="color: #C8C9CE">
@@ -50,19 +51,16 @@ const legacyRange =
         </p>
 
         {robots.length > 0 && earliestSeason && latestSeason && (
-          <div class="mt-6 flex flex-wrap gap-2">
-            <span
-              class="chip chip-sm type-num"
-              style="background: rgb(255 255 255 / 0.12); color: #F2F2F5"
-            >
-              {robots.length} seasons · {earliestSeason}–{latestSeason}
+          <div
+            class="type-label type-num mt-6 flex flex-col items-start gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-3"
+            style="color: #D2D3D8"
+          >
+            <span class="inline-flex items-center gap-3">
+              <span class="brand-rule" aria-hidden="true"></span>
+              <span>{robots.length} seasons · {earliestSeason}–{latestSeason}</span>
             </span>
-            <span
-              class="chip chip-sm type-num"
-              style="background: rgb(255 255 255 / 0.12); color: #F2F2F5"
-            >
-              {awardSeasonCount} award-winning seasons
-            </span>
+            <span class="hidden sm:inline" aria-hidden="true" style="color: #808285">·</span>
+            <span>{awardSeasonCount} award-winning seasons</span>
           </div>
         )}
       </div>
@@ -156,7 +154,8 @@ const legacyRange =
                 target="_blank"
                 rel="noreferrer"
               >
-                Edit on GitHub ↗
+                <span>Edit on GitHub</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
               </a>
             </div>
           </div>

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { ArrowUpRight } from 'lucide-svelte';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RobotCard from '../components/RobotCard.astro';
 import EventCard from '../components/EventCard.astro';
@@ -69,7 +70,8 @@ const nextUpcomingEvent = upcomingEvents.find((e) => e.data.featured) ?? upcomin
             <a class="btn btn-filled btn-lg no-underline" href="/robots/">Our robots</a>
             <a class="btn btn-on-dark btn-lg no-underline" href="/events/">Upcoming events</a>
             <a class="btn btn-text no-underline" href={docsUrl} style="color: #FF898E">
-              2064 Docs ↗
+              <span>2064 Docs</span>
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -183,7 +185,10 @@ const nextUpcomingEvent = upcomingEvents.find((e) => e.data.featured) ?? upcomin
             <div class="flair-iso flair-iso-subtle" aria-hidden="true"></div>
             <div class="relative z-10 flex flex-1 flex-col justify-between gap-5">
               <div>
-                <span class="chip chip-sm chip-primary">Pomperaug High School</span>
+                <p class="brand-eyebrow">
+                  <span class="brand-rule" aria-hidden="true"></span>
+                  <span>Pomperaug High School</span>
+                </p>
                 <h3 class="brand-title mt-3 text-2xl" style="color: var(--color-on-surface)">
                   Meetings, competitions &amp; camps
                 </h3>
@@ -207,14 +212,20 @@ const nextUpcomingEvent = upcomingEvents.find((e) => e.data.featured) ?? upcomin
           <h2 class="brand-heading text-2xl" style="color: var(--color-on-surface)">
             Training hub
           </h2>
-          <a class="btn btn-text btn-sm no-underline" href={docsUrl}>Open docs ↗</a>
+          <a class="btn btn-text btn-sm no-underline" href={docsUrl}>
+            <span>Open docs</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
 
         <article class="brand-card relative flex flex-1 flex-col overflow-hidden p-7">
           <div class="flair-iso flair-iso-subtle" aria-hidden="true"></div>
           <div class="relative z-10 flex flex-1 flex-col justify-between gap-5">
             <div>
-              <span class="chip chip-sm chip-primary">docs.2064.team</span>
+              <p class="brand-eyebrow">
+                <span class="brand-rule" aria-hidden="true"></span>
+                <span>docs.2064.team</span>
+              </p>
               <h3 class="brand-title mt-3 text-2xl" style="color: var(--color-on-surface)">
                 Rookie to pit crew
               </h3>
