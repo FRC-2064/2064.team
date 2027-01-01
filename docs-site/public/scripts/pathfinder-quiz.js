@@ -263,8 +263,17 @@
       var best = "cad";
       var top = -1;
       Object.keys(scores).forEach(function (track) {
-        if (scores[track] > top) {
-          top = scores[track];
+        // Only one answer per question can contribute to a track's maximum.
+        var possible = questions.reduce(function (total, question) {
+          var most = question.a.reduce(function (bestPoints, answer) {
+            return Math.max(bestPoints, answer.scores[track] || 0);
+          }, 0);
+          return total + most;
+        }, 0);
+        if (!possible) return;
+        var share = scores[track] / possible;
+        if (share > top) {
+          top = share;
           best = track;
         }
       });
